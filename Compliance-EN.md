@@ -16,7 +16,7 @@
 | MCP tools | **18** | `tools/pfs/mcp_server.py` |
 | External dependencies | **0** (Python stdlib) | `pyproject.toml`; no `pip` needed |
 
-Summary: **12 steps · 88 RU cards + 16 EN mirrors · 120 skills · 8 subagents · 5 hooks · 18 MCP tools · 103 tests · 0 dependencies.**
+Summary: **12 steps · 88 RU cards + 16 EN mirrors · 120 skills · 8 subagents · 4 hook events (+ `_common.py`) · 18 MCP tools · 103 tests · 0 dependencies.**
 
 ---
 
