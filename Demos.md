@@ -1,16 +1,43 @@
-# Демо-проекты
+# Demos — демо-проекты
 
-## 1. demo-antispam — защита от спама и мошеннических звонков (готов)
-- Отчёт: [REPORT.md](https://github.com/Fighter90/product-factory-strategist/blob/main/projects/demo-antispam/outputs/REPORT.md)
-- Six-pager: [SIX_PAGER.md](https://github.com/Fighter90/product-factory-strategist/blob/main/projects/demo-antispam/outputs/SIX_PAGER.md)
-- HTML-дека: [deck.html](https://github.com/Fighter90/product-factory-strategist/blob/main/projects/demo-antispam/outputs/presentations/deck.html)
-- Решение D001, обязательства K1–K3, сравнение с обычным чатом: 87% против 0% проверяемых чисел.
+> Текущее состояние репозитория: один демо-проект — **ROSE** (`projects/демо/`). Прежние демо
+> (demo-antispam, kids-guard) удалены из репозитория; их материалы остались в истории коммитов и в
+> [[Changelog]].
 
-## 2. kids-guard — семейная подписка «родительский контроль» (сквозной прогон)
-- Отчёт: [REPORT.md](https://github.com/Fighter90/product-factory-strategist/blob/main/projects/kids-guard/outputs/REPORT.md)
-- Six-pager: [SIX_PAGER.md](https://github.com/Fighter90/product-factory-strategist/blob/main/projects/kids-guard/outputs/SIX_PAGER.md)
-- PPTX-дека комитета: [deck_kids_guard.pptx](https://github.com/Fighter90/product-factory-strategist/blob/main/projects/kids-guard/outputs/presentations/deck_kids_guard.pptx)
-- Решение D001: условный B-lite+C; обязательства K1–K3; аудит 20/22.
+## ROSE — закрытый клуб ужинов и выход на рынок премиум-знакомств (готов)
 
-## Сравнение с исходным способом
-[comparison.md](https://github.com/Fighter90/product-factory-strategist/blob/main/docs/demo/comparison.md): демо $18,79 ≈ 25 минут; проверяемость чисел 87% против 0% у обычного чата; независимая рубрика 19/22.
+Полный сквозной прогон: реальная задача руководителя, 12 шагов, 5 вариантов с атакой red team
+(15 возражений + 5 скрытых допущений), обе стратегии, six-pager с Excel-моделью (180 формул),
+решение D001 — и честный разбор ошибок по пути.
+
+- **Разбор в вики:** [[Demo-ROSE]] — полная страница с цифрами и шагами
+- **Six-pager:** `projects/демо/outputs/SIX_PAGER.md` (+ `.pdf`, `.docx`)
+- **Полный отчёт:** `projects/демо/outputs/REPORT.md` (приложения A–E)
+- **HTML-дека:** `projects/демо/outputs/presentations/deck.html`
+- **Excel-модель:** `projects/демо/outputs/attachments/` (4 книги: юнит-экономика, рост, когорты, рынок)
+- **Материалы:** `projects/демо/материалы/` (презентация, руководства пользователя/администратора, брендбук)
+- **Реестры:** `claims.jsonl`, `decisions.jsonl`, `log.jsonl` (96 записей)
+- **Интерактивный разбор:** [strategyproduct.ru/demo.html](https://strategyproduct.ru/demo.html)
+
+Ключевые результаты: выбор варианта B «глубина Москвы» (тиры 15/25/60 тыс. ₽); LTV ≈ 41 250 ₽,
+LTV/CAC ≈ 3,4, брейк-евен ≈ 8 ужинов/мес; `pfs check --strict` 100/100; план проверки 90 дней с
+числовыми порогами продолжить/изменить/остановить.
+
+## Как повторить
+
+```bash
+python3 -m tools.pfs use демо        # переключиться на демо
+python3 -m tools.pfs status          # где остановились (шаг monitoring)
+python3 -m tools.pfs next            # что решать сейчас
+python3 -m tools.pfs new "Название" "Запрос дословно"   # своя задача
+```
+
+## Исторические прогоны (удалены из репозитория)
+
+| Проект | Что было | Где смотреть |
+|---|---|---|
+| demo-antispam | защита от спама/мошеннических звонков; D001 с обязательствами K1–K3; сравнение с обычным чатом: 87% против 0% проверяемых чисел | история коммитов, [[Changelog]] |
+| kids-guard | семейная подписка «родительский контроль»; 5 вариантов A–E, D001, аудит 20/22 | история коммитов, [[Changelog]] |
+
+Сравнение с исходным способом (по тем прогонам): демо ≈ $19 за 25 минут; проверяемость чисел 87% против
+0% у обычного чата; независимая рубрика 19–20 из 22.

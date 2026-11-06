@@ -21,7 +21,7 @@ Four layers to distinguish:
 | Layer | Where | What is inside |
 |---|---|---|
 | Rules and process | `AGENTS.md` | 12-step process, evidence rules, command cheat sheet |
-| Methods | `knowledge/methods/` | 72 method cards: unit economics, A/B testing, platforms, GenAI, etc. |
+| Methods | `knowledge/methods/` | 80 method cards (RU) + EN index: unit economics, A/B testing, platforms, GenAI, etc. |
 | Task materials | `projects/<slug>/` | sources, claim registry, documents, Excel models, state |
 | Tools | `python3 -m tools.pfs …` | CLI and MCP server with guarantees: no fact without a source |
 
@@ -252,7 +252,7 @@ the report itself is origin agent — hypotheses only. Telemetry: `FEYNMAN_TELEM
 
 ## Skills: structure and invocation
 
-Alongside the process the environment loads **skills** — packaged instruction sets (106 in total, in three
+Alongside the process the environment loads **skills** — packaged instruction sets (120 in total, in four
 groups plus integrations):
 
 - **Base (13)** — one per process step: `intake`, `research`, `situation`, `options`, `strategy`,

@@ -1,66 +1,78 @@
-> Источник: https://github.com/Fighter90/product-factory-strategist/blob/main/docs/SKILLS.md
+# Skills — 120 навыков
 
-# Навыки агента: полный реестр
+> Источник: `.claude/skills/` (120 папок), README.md, docs/SKILLS.md. Навыки не заменяют процесс и `pfs` —
+> это библиотека техник, которые подключаются там, где нужны.
 
-Навыки — повторяемые процедуры, которые агент подключает на шагах процесса. В репозитории теперь
-**45 навыков**: 13 базовых + 27 из плагина product-skills + интеграции (deck, sdd, premortem,
-board-of-directors, hallmark). Карьерные файлы (`SKILL_*_CAREER_OPS_UI.md`) сознательно не включены.
+## Четыре группы (Groups)
 
-## Базовые (процесс агента)
+```mermaid
+flowchart TB
+  SK["120 навыков"] --> B["Базовые 13 — шаги процесса"]
+  SK --> P["Product-skills 27 — процедуры методов"]
+  SK --> L["Личная библиотека ~60 — дизайн · маркетинг · наука · документы/медиа · режимы мышления · мета"]
+  SK --> INT["Интеграции 6"]
+```
 
-| Навык | Шаг | Что делает |
-|---|---|---|
-| strategist | все | Точка входа: маршрут запроса, ведение процесса |
-| intake | 0 | Бриф: ≤3 вопроса, допущения, подтверждение руководителем |
-| research | 1–2 | План от вопросов, поиск, выписки в реестр |
-| situation | 3 | Картина: известно/не знаем/противоречия |
-| options | 4 | ≥3 варианта + возражения + red team |
-| strategy | 6 | Продуктовая + коммуникационная стратегии |
-| validation-plan | 7 | Карточка проверки: метрика, база, срок, контрметрики |
-| data-analysis | 2 | Профиль таблиц, когорты, воспроизводимые скрипты |
-| interviews | 2 | Гайды, анализ интервью, ИИ-респонденты (только гипотезы) |
-| ux-review | 2 | Разбор интерфейсов/путей по материалу |
-| decision-support | 9–10 | Запись решения, обязательства, пересмотр |
-| six-pager | 8 | Фоновая сборка six-pager + Excel (см. ниже) |
-| deep-research | 2 | Feynman: deepresearch/lit/compare с provenance |
+### 1. Базовые (13) — по шагам процесса
 
-## Плагин product-skills (27) — операционализация методов
+`intake` · `research` · `situation` · `options` · `strategy` · `validation-plan` · `decision-support` ·
+`data-analysis` · `interviews` · `ux-review` · `six-pager` · `deep-research` · `strategist` (точка входа)
 
-Первичный источник методик базы знаний; каждый навык = процедура «как сделать» к карте «как думать».
+### 2. Product-skills (27) — операционализация методов базы знаний
 
-roadmap-okr (роадмап+OKR) · growth-effects (оценка эффектов роста) · product-navigator (навигатор скилов)
-· auction-monetization (аукционная монетизация) · product-bets (ставки) · pestle-analysis ·
-model-validation · risk-management · product-context-strategy · traction-modeling · unit-economics ·
-solution-design · monetization-models · mvp-pilot-launch · growth-frameworks · business-models ·
-competitor-analysis · team-org-structure · market-sizing · analytical-reports · cannibalization ·
-product-metrics · benchmarking · scaling-communication · growth-drivers · trend-analysis · problem-design
+`market-sizing` · `unit-economics` · `traction-modeling` · `solution-design` · `problem-design` ·
+`mvp-pilot-launch` · `roadmap-okr` · `growth-drivers` · `growth-effects` · `growth-frameworks` ·
+`business-models` · `competitor-analysis` · `product-bets` · `product-context-strategy` · `product-metrics` ·
+`monetization-models` · `auction-monetization` · `cannibalization` · `risk-management` · `model-validation` ·
+`trend-analysis` · `pestle-analysis` · `team-org-structure` · `scaling-communication` · `benchmarking` ·
+`analytical-reports` · `product-navigator` (навигатор по системе)
 
-Согласование: если навык и карта знаний расходятся — приоритет у карты (методология) с пометкой в журнале.
+Каждый навык = процедура «как сделать» к карте «как думать».
 
-## Интегрированные дополнительные
+### 3. Личная библиотека (~60)
 
-| Навык | Источник | Назначение |
-|---|---|---|
-| deck | officecli + Higgsfield + Lovable | Презентация комитета из SIX_PAGER.md: PPTX через officecli, HTML-fallback (`pfs export --deck`), визуалы через Higgsfield, web-версия через Lovable (OAuth) |
-| sdd | sdd-system-prompt.md | Дисциплина разработки самого агента: спека → тест → гардрейлы |
-| premortem | Klein/Kahneman, references/premortem-protocol.md | Предразбор провала после выбора варианта и до утверждения решения (шаг decision): сценарии провала, ранние сигналы, скрытые допущения, контрмеры |
-| board-of-directors | ИИ-совет экспертов (adapt. 2026-09) | Проверка дорогого/труднообратимого решения заседанием из 5 независимых перспектив: разногласия, критика, Red Team → вердикт ДА/НЕТ/ДА,ЕСЛИ/…; шаги options (дополнение к red-team) и decision (стресс-тест) |
-| hallmark | hallmark v2 (references + scripts) | Дизайн новых сайтов/страниц, которые выглядят спроектированными, а не сгенерированными; для новых работ среды, не для правки существующего дизайна без явного запроса |
+- **Дизайн:** `design-ui`, `refero-design`, `frontend-design`, `make-interfaces-feel-better`,
+  `emil-design-eng`, `web-design-guidelines`, `hallmark` (anti-slop гейты)
+- **Маркетинг:** `ads`, `ad-creative`, `seo-audit`, `ai-seo`, `cro`, `pricing`, `offers`, `cold-email`,
+  `emails`, `launch`, `content-strategy`, `competitors`, `analytics`, `programmatic-seo`,
+  `directory-submissions`, `customer-research`, `marketing-psychology`, `prospecting`, `signup`,
+  `onboarding`, `paywalls`, `popups`, `referrals`, `co-marketing`, `public-relations`, `revops`,
+  `sales-enablement`, `lead-magnets`, `sms`, `social`, `video`, `image`, `event-prospecting`,
+  `company-research` и др.
+- **Наука:** `paper-lookup`, `research-lookup`, `literature-review`, `scientific-writing`,
+  `scientific-critical-thinking`, `peer-review`, `statistical-analysis`, `statsmodels`, `scikit-learn`,
+  `hypothesis-generation`, `pydeseq2`, `biopython`, `rdkit` и др.
+- **Документы/медиа:** `pdf`, `docx`, `pptx`, `xlsx`, `markitdown`, `officecli`, `generate-image`, `video`,
+  `infographics`, `scientific-slides`, `scientific-schematics`, `scientific-visualization`,
+  `latex-posters`, `matplotlib`, `seaborn`
+- **Режимы мышления:** `board-of-directors` (совет 5 перспектив + Red Team), `consciousness-council`,
+  `balanced`, `what-if-oracle`, `premortem` (предразбор провала), `dhdna-profiler`
+- **Мета:** `skill-creator`, `find-skills`, `shap`, `watch`, `transcribe`, `defuddle` и др.
 
-## Установочные гайды (docs/)
+### 4. Интеграции (6)
 
-- `docs/frontend-design-setup.md` — сетап фронтенда без AI-слопа (модель, генерация, стиль).
-- `docs/claude-setup-mac.md` — установка окружения на macOS.
+`hallmark` · `board-of-directors` · `premortem` · `rea` (reverse-engineering страниц и форматов) ·
+`sdd` (дисциплина разработки самого агента) · `deck` (презентация из six-pager: officecli → PPTX,
+HTML-fallback `pfs export --deck`, визуалы Higgsfield, web-версия Lovable)
 
-## Не включено (карьерное)
+## Как вызывать (Invocation)
 
-SKILL_UPDATE_CAREOPS_UI.md, SKILL_TEST_CAREER_OPS_UI.md; папка «Не рабочая сборка» (hotel-setup) — вне рамок агента.
+1. **Автоматически** — среда читает `description` навыка и подключает его по формулировке задачи
+   («сделай premortem», «оцени лендинг по веб-гайдлайнам»).
+2. **Явно** — «используй skill `<имя>`: `<задача>`».
+3. **В процессе агента** — по шагам: `pfs step` печатает обязательные карты, а навыки включаются на шагах
+   (options → `options` + red-team + `board-of-directors` для дорогих решений; decision → `decision-support`
+   + `premortem` — ПОСЛЕ черновика D### и ДО утверждения; research → `deep-research` / `rea` для JS-страниц).
 
-## MCP для отчётов/презентаций (состояние)
+## Правило приоритета
 
-- **Linear** — подключён (ключ в .env): задачи ведутся по программе.
-- **Lovable** (`https://mcp.lovable.dev`) — прописан в .mcp.json (type http); только OAuth: в клиенте
-  `/mcp` → lovable → Authenticate. После этого агент создаёт web-деку/лендинг по docs/lovable-brief.md.
-- **Higgsfield** — подключён на уровне среды (визуалы слайдов, генерация изображений; расход кредитов — с вопросом).
-- **officecli** — внешний CLI (`~/.local/bin/officecli`): docx/xlsx/pptx-манипуляции для деки и отчётов.
-- **Feynman** (feynman.is) — CLI research-агент для глубокого ресёрча: skill `deep-research`.
+**При конфликте методология из `knowledge/` (карты) приоритетнее процедуры навыка** — расхождение
+помечается в журнале. Полный реестр — `docs/SKILLS.md`; список шагов и карт — [[Knowledge-Base]].
+
+## Связь с субагентами и знаниями
+
+Навык даёт **технику**, карта знаний — **методологию**, субагент — **исполнение с ограниченным доступом
+и своей моделью**. Пример: premortem (навык) на шаге decision использует шаблоны знаний и запускается
+основным агентом или субагентом по профилю `pfs models`.
+
+См. также: [[Subagents]] · [[Knowledge-Base]] · [[Routing-and-Models]]

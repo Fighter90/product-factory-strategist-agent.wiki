@@ -2,16 +2,33 @@
 
 - [[Home]]
 - [[Quick-Setup]]
-- [[Architecture]]
-- [[Commands-CLI]]
-- [[Demos]]
+- [[FAQ]]
+- [[Roadmap]]
 
-**Справка**
-- [[Help-RU]]
-- [[Help-EN]]
+**Устройство**
+- [[Architecture]]
+- [[Routing-and-Models]]
+- [[Knowledge-Base]]
 - [[Skills]]
 
-**Прозрачность**
+**Компоненты**
+- [[Subagents]]
+- [[Hooks]]
+- [[MCP-Server]]
+
+**Справочник**
+- [[Commands-CLI]]
+- [[CLI-Reference]]
+
+**Процесс**
+- [[Validation-Plans]]
+- [[Decisions-and-Monitoring]]
+- [[Demo-ROSE]]
+- [[Demos]]
+
+**Справка и прозрачность**
+- [[Help-RU]]
+- [[Help-EN]]
 - [[Compliance]]
 - [[Verification]]
 - [[Changelog]]

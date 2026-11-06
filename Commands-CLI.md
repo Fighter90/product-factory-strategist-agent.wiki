@@ -1,6 +1,7 @@
-# Команды CLI — полный справочник
+# Команды CLI — краткая шпаргалка
 
 > Источник: README.md, раздел «CLI». Запуск: `python3 -m tools.pfs --help`.
+> Полный справочник с примерами — [[CLI-Reference]].
 
 | Команда | Назначение |
 |---|---|
@@ -19,6 +20,6 @@
 | `pfs export [--six-pager --deck --no-calcs]` | REPORT / SIX_PAGER / HTML-дека |
 | `pfs docx <file.md>` | Markdown → Word |
 | `pfs interview guide/save · media add · ux scaffold` | интервью, медиа, UX-каркас |
-| `pfs kb search/show/index` | поиск по 72 картам |
+| `pfs kb search/show/index` | поиск по 80+ картам знаний |
 | `pfs models [show/pick/use/sync/escalate]` | маршрутизация моделей |
 | `pfs cost · log --usd · doctor` | стоимость и диагностика |
