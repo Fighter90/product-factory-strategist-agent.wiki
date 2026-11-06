@@ -33,7 +33,7 @@
 - [[MCP-Server]] — 18 инструментов pfs-strategist + Linear/Lovable/Rea
 
 ### Справочник
-- [[Commands-CLI]] — краткая шпаргалка команд
+- [[CLI-Reference]] — полный каталог команд
 - [[CLI-Reference]] — полный справочник `pfs` по группам с примерами
 
 ### Процесс и результаты

@@ -55,7 +55,7 @@ related: [M-competitors, M-market-sizing]
 ## Template / checklist     # field table
 ## Typical mistakes         # how to notice them
 ## Questions that could change the decision
-## Related cards            # [[M-...]]
+## Related cards            # related ids: M-jtbd, M-…
 ```
 
 Frontmatter fields:

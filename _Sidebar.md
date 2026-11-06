@@ -17,7 +17,7 @@
 - [[MCP-Server]]
 
 **Справочник**
-- [[Commands-CLI]]
+- [[CLI-Reference]]
 - [[CLI-Reference]]
 
 **Процесс**

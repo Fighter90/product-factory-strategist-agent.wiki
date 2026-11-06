@@ -143,4 +143,4 @@ pfs log "Ручная правка" --usd 0.8 --human-minutes 15  # ручная
 pfs doctor                  # диагностика окружения
 ```
 
-См. также: [[Commands-CLI]] (краткая шпаргалка) · [[MCP-Server]] (те же функции по MCP).
+См. также: [[MCP-Server]] (те же функции по MCP) · [[Methods-Catalog]] (карты под задачи).
