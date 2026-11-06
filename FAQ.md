@@ -75,4 +75,4 @@ origin=synthetic, и **валидатор не даст записать фак�
 
 ## Где смотреть дальше
 
-[[Quick-Setup]] · [[Architecture]] · [[CLI-Reference]] · [[Demo-ROSE]] · [[Roadmap]]
+[[Quick-Setup]] · [[Architecture]] · [[CLI-Reference]] · [[Demo-CVStart]] · [[Roadmap]]

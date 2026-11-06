@@ -23,7 +23,7 @@
 **Процесс**
 - [[Validation-Plans]]
 - [[Decisions-and-Monitoring]]
-- [[Demo-ROSE]]
+- [[Demo-CVStart]]
 - [[Demos]]
 
 **Справка и прозрачность**
