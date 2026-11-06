@@ -1,4 +1,6 @@
 # Quick Setup — установка и первая задача
+> 🇬🇧 English: [[Quick-Setup-EN]]
+
 
 > Источник: README.md, docs/HELP.md (разделы 2–3). Время: ~5 минут.
 

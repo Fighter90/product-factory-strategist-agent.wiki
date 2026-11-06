@@ -1,4 +1,6 @@
 # FAQ — частые вопросы
+> 🇬🇧 English: [[FAQ-EN]]
+
 
 > Источник: docs/HELP.md (разделы 1–3, 8, 10–12) и docs/HELP_EN.md. Полное руководство — [[Help-RU]] / [[Help-EN]].
 

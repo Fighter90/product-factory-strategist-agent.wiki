@@ -1,4 +1,6 @@
 # CLI-Reference — полный справочник команд pfs
+> 🇬🇧 English: [[CLI-Reference-EN]]
+
 
 > Источники: AGENTS.md (шпаргалка), docs/HELP.md (раздел 5). Запуск: `python3 -m tools.pfs <команда>`
 > (в примерах короче: `pfs …`). Полный список: `python3 -m tools.pfs --help`. Почти всё агент делает сам —

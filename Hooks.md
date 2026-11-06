@@ -1,4 +1,6 @@
 # Hooks — хуки (4)
+> 🇬🇧 English: [[Hooks-EN]]
+
 
 > Источник: `.claude/hooks/` (session_start.py, pre_web.py, post_tool.py, stop.py, _common.py).
 > Работают в Claude Code; в других средах хуков нет — тогда `pfs status` вручную.

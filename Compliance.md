@@ -1,4 +1,6 @@
 # Compliance — соответствие заданию
+> 🇬🇧 English: [[Compliance-EN]]
+
 
 > Синхронизировано с [docs/COMPLIANCE.md](https://github.com/Fighter90/product-factory-strategist/blob/main/docs/COMPLIANCE.md).
 > Дата проверки: 06.11.2026. **Правило:** каждая строка — проверяемое доказательство (файл или команда),

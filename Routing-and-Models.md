@@ -1,4 +1,6 @@
 # Routing-and-Models — маршрутизация и модели
+> 🇬🇧 English: [[Routing-and-Models-EN]]
+
 
 > Источник: `config/models.json`, AGENTS.md (раздел 4), docs/ARCHITECTURE.md. Принцип: «модель под задачу» —
 > дешёвые на шаблонные операции, сильные на синтез. Код и инструкции агента читают только `config/models.json`.

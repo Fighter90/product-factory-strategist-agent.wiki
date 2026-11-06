@@ -1,4 +1,6 @@
 # Knowledge-Base — база методических знаний
+> 🇬🇧 English: [[Knowledge-Base-EN]]
+
 
 > Источник: knowledge/README.md, knowledge/INDEX.md, knowledge/INDEX_EN.md. Поиск: `pfs kb search`.
 

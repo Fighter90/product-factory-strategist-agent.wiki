@@ -1,4 +1,6 @@
 # MCP-Server — pfs-strategist (18 инструментов)
+> 🇬🇧 English: [[MCP-Server-EN]]
+
 
 > Источник: `tools/pfs/mcp_server.py`, `.mcp.json`. Сервер: stdio, JSON-RPC 2.0, построчно,
 > **без внешних зависимостей** — тот же stdlib-код, что и CLI.
