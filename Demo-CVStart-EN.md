@@ -195,8 +195,7 @@ The "promise → proof" table — every promise is backed by a product mechanic:
   "keep as is" present, links alive, all 5 sections of the validation plan in place.
 - Independent assessment (the evidence-auditor subagent): facts ≠ hypotheses maintained (synthetic
   data flagged, market estimates given as ranges), the red team integrated (20 hits), the promise
-  table closed, the RU/EN six-pagers consistent (the Russian version uses Russian screenshots, the
-  English one uses English screenshots).
+  table closed, the RU/EN six-pagers consistent (a detailed committee text: data → reasoning → calculation → conclusion; no screenshots; method — knowledge/templates/SIX_PAGER_PROMPT.md).
 - Limitations stated honestly (07): the hosted version does not exist — the model rests on
   assumptions; market figures are aggregators that disagree by 2×; synthetic data — hypotheses/method;
   the assessment was performed by the agent; no external human review was done.
@@ -239,7 +238,7 @@ as `inference` with links to their grounds.
 |---|---|
 | `00_brief.md` … `07_quality_review.md` | the eight step documents |
 | `REPORT.md` | the full report: brief → plan → situation → options → strategies → validation → review + the C/S/D registries |
-| `SIX_PAGER_RU.md/.pdf/.docx`, `SIX_PAGER_EN.md/.pdf/.docx` | the committee six-pager (FAQ-1…6), two languages, screenshots in the matching language |
+| `SIX_PAGER_RU.md/.pdf/.docx`, `SIX_PAGER_EN.md/.pdf/.docx` | the committee six-pager (FAQ-1…6), two languages, detailed reasoning and calculations (no screenshots) |
 | `attachments/*.xlsx` | 4 formula-driven workbooks: unit_economics, growth_model, cohort_retention, market_sizing — recalculate on open |
 | `img/` | product screenshots RU/EN |
 
