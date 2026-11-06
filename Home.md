@@ -12,7 +12,7 @@
 
 - Репозиторий: https://github.com/Fighter90/product-factory-strategist
 - Сайт документации: https://strategyproduct.ru · Интерактивный разбор демо: strategyproduct.ru/demo.html
-- Модель в цифрах: **12 шагов** процесса · **80+ карт** базы знаний · **120 навыков** · **8 субагентов** · **4 хука** · **18 MCP-инструментов** · **55 тестов** · CLI на чистом Python (ноль зависимостей)
+- Модель в цифрах: **12 шагов** процесса · **88 карт (RU + 16 EN-зеркал)** базы знаний · **120 навыков** · **8 субагентов** · **4 хука** · **18 MCP-инструментов** · **103 теста** · CLI на чистом Python (ноль зависимостей)
 
 ---
 
@@ -26,7 +26,7 @@
 ### Как устроен агент
 - [[Architecture]] — слои, 12 шагов, гарантии в коде
 - [[Routing-and-Models]] — маршрутизация задач, профили моделей, эскалация
-- [[Knowledge-Base]] — 80+ методических карт, BM25-поиск, EN-индекс
+- [[Knowledge-Base]] — 88 карт (RU + 16 EN-зеркал), BM25-поиск, EN-индекс
 - [[Skills]] — 120 навыков: структура, вызов, группы
 
 ### Компоненты
@@ -60,7 +60,7 @@
 git clone https://github.com/Fighter90/product-factory-strategist.git
 cd product-factory-strategist
 python3 -m tools.pfs doctor                     # окружение
-python3 -m unittest discover -s tests           # 55 тестов
+python3 -m unittest discover -s tests           # 103 теста
 # откройте папку в Claude Code / Cursor / OpenCode и напишите задачу:
 # «Платная защита от спама теряет подписчиков. Что делать и что говорить абонентам?»
 ```

@@ -18,7 +18,6 @@
 
 **Справочник**
 - [[CLI-Reference]]
-- [[CLI-Reference]]
 
 **Процесс**
 - [[Validation-Plans]]

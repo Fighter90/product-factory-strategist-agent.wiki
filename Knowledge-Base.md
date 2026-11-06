@@ -19,7 +19,7 @@
 | `knowledge/INDEX.md` | навигация: какая карта нужна на каком шаге | `pfs kb index` |
 | `knowledge/INDEX_EN.md` | английская навигация по всей базе | `pfs kb index` |
 
-**Объём:** 80+ карт по категориям (RU-канон), 16 EN-зеркал PM-подходов. Категории:
+**Объём:** 88 карт (RU + 16 EN-зеркал) по категориям (RU-канон), 16 EN-зеркал PM-подходов. Категории:
 
 - стратегия и рост · юнит-экономика и монетизация · продуктовый менеджмент
 - UX и клиентские метрики · анализ данных и эксперименты · платформенные решения · Gen AI в продукте
@@ -35,7 +35,7 @@
 ---
 id: M-<тема>                # латиница, kebab-case, например M-jtbd
 title: Название метода
-course: strategy | pm | ux | data | ai | skills | synthesis
+course: strategy | pm | product | ux | data | ai | skills | synthesis
 sources: ["происхождение материала"]   # без названий компаний
 stages: [intake, research, situation, options, strategy, validation, review, after-decision]
 tags: [конкуренты, jtbd]

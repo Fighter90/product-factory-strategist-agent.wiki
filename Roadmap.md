@@ -21,7 +21,7 @@
 - Workflow v2: шаг discovery, библиотека вопросных блоков (`pfs questions`), обязательные карты шага
   (`pfs step`), `pfs next`, `pfs source refresh`, `pfs data funnel/stats`, `pfs interview/media/ux`,
   `pfs export --deck` + 8 новых MCP-инструментов (всего 18).
-- База знаний выросла до 80+ карт (Double Diamond, Lean Canvas, RICE/ICE/WSJF, HADI, AARRR/HEART/Кано,
+- База знаний выросла до 88 карт (RU + 16 EN-зеркал) (Double Diamond, Lean Canvas, RICE/ICE/WSJF, HADI, AARRR/HEART/Кано,
   Feynman deep-research); навыков — 120 (13 базовых + 27 product-skills + ~60 личная библиотека + 6 интеграций).
 
 ## Принципы, которые не меняются

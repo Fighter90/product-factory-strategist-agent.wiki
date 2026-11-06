@@ -175,7 +175,7 @@
 - **Red team (шаг 5)** даёт возражения → они становятся контрметриками и фальсификаторами.
 - **Решение (D###)** несёт `--metric` и `--trigger` из 06 → мониторинг следит за датами
   (см. [[Decisions-and-Monitoring]]).
-- **Модель под задачу:** `validation_plan` — balanced, effort high (см. [[Routing-and-Models]]).
+- **Модель под задачу:** `validation-plan` — balanced, effort high (см. [[Routing-and-Models]]).
 
 ## Методики
 

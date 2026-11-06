@@ -22,7 +22,7 @@ approval** (step 10).
 | [5](#5-tear-down-the-competitors) | "Analyze the competitors" | inside step situation |
 | [6](#6-build-a-committee-report) | "Assemble a committee report" | `pfs export --six-pager` |
 | [7](#7-run-custdev-interviews) | "Run custdev interviews" | steps research–discovery |
-| [8](#8-size-the-niche-market) | "Size the niche / market" | `go_to_market` |
+| [8](#8-size-the-niche--market) | "Size the niche / market" | `go_to_market` |
 
 ---
 

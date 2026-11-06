@@ -175,7 +175,7 @@ criteria written before launch.
 - **Red team (step 5)** produces objections → they become counter-metrics and falsifiers.
 - **The decision (D###)** carries the `--metric` and `--trigger` from 06 → monitoring watches the dates
   (see [[Decisions-and-Monitoring-EN]]).
-- **Model per task:** `validation_plan` — balanced, effort high (see [[Routing-and-Models-EN]]).
+- **Model per task:** `validation-plan` — balanced, effort high (see [[Routing-and-Models-EN]]).
 
 ## Method cards
 
