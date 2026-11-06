@@ -96,7 +96,7 @@ MIT-core остаётся бесплатным, соло-разработчик,
 Результат: [REPORT.md](https://github.com/Fighter90/product-factory-strategist/blob/main/projects/%D0%B4%D0%B5%D0%BC%D0%BE/outputs/REPORT.md),
 six-pager на двух языках — [SIX_PAGER_RU](https://github.com/Fighter90/product-factory-strategist/blob/main/projects/%D0%B4%D0%B5%D0%BC%D0%BE/outputs/SIX_PAGER_RU.md)
 и [SIX_PAGER_EN](https://github.com/Fighter90/product-factory-strategist/blob/main/projects/%D0%B4%D0%B5%D0%BC%D0%BE/outputs/SIX_PAGER_EN.md),
-каждый в трёх форматах (MD/PDF/DOCX, со скриншотами соответствующего языка), Excel-модель — 4 книги
+каждый в трёх форматах (MD/PDF/DOCX — детальный текст комитета с выводами и расчётами), Excel-модель — 4 книги
 в `outputs/attachments/`.
 
 **Как шла работа (12 шагов, по журналу `log.jsonl`):** route → сценарий вывода на рынок → intake
