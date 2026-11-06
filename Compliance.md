@@ -1,99 +1,183 @@
-> Источник: https://github.com/Fighter90/product-factory-strategist/blob/main/docs/COMPLIANCE.md
+# Compliance — соответствие заданию
 
-# Матрица соответствия заданию «Стратег Фабрики продуктов»
+> Синхронизировано с [docs/COMPLIANCE.md](https://github.com/Fighter90/product-factory-strategist/blob/main/docs/COMPLIANCE.md).
+> Дата проверки: 06.11.2026. **Правило:** каждая строка — проверяемое доказательство (файл или команда),
+> а не декларация. Счётчики репозитория сверены командами из раздела «Как проверить».
 
-> Дата: 5 ноября 2026 · Источники проверки: AGENTS.md, docs/HELP.md, docs/SKILLS.md, docs/demo/comparison.md,
-> docs/VERIFICATION.md, docs/ARCHITECTURE.md, docs/SUBMISSION.md, README.md, `projects/demo-antispam/outputs`,
-> `projects/kids-guard/outputs`, `tools/pfs/*.py`, `config/*.json` (+ живые прогоны `pfs doctor`, `pfs check`,
-> `unittest` на рабочей копии).
-> **Правило:** каждая строка — проверяемое доказательство (файл, команда или тест), а не декларация.
-> Каждая строка таблицы проверена чтением файла или запуском команды 05.11.2026.
->
-> **⚠ Актуальность:** эта матрица — снимок на 05.11.2026. Текущее состояние репозитория: демо-проект —
-> **CVStart** (`projects/демо/`, прежние demo-antispam и kids-guard удалены), навыков — **120**, карт базы
-> знаний — **80+**. Упомянутые ниже демо-проекты и их цифры сохранились в истории коммитов; процесс,
-> гарантии кода и ворота качества не менялись. Актуальный разбор — [[Demo-CVStart]] и [[Demos]].
+## Точные счётчики репозитория (сверено 06.11.2026)
+
+| Счётчик | Значение | Проверка |
+|---|---|---|
+| Тесты | **103** (`OK`) | `python3 -m unittest discover -s tests` |
+| Карты знаний | **88 RU** (`knowledge/methods/`) + **16 EN-зеркал** (`knowledge/methods_en/`) + `knowledge/INDEX_EN.md` | `ls knowledge/methods \| wc -l` → 88; `ls knowledge/methods_en \| wc -l` → 16 |
+| Навыки | **120** | `ls .claude/skills \| wc -l` → 120 |
+| Субагенты | **8** | `ls .claude/agents \| wc -l` → 8 |
+| Хуки | **5** (`session_start`, `pre_web`, `post_tool`, `stop`, `_common`) | `ls .claude/hooks \| wc -l` → 5 |
+| MCP-инструменты | **18** | `tools/pfs/mcp_server.py` |
+| Внешние зависимости | **0** (Python stdlib) | `pyproject.toml`; `pip` не нужен |
+
+Сводка: **12 шагов · 88 карт RU + 16 EN-зеркал · 120 навыков · 8 субагентов · 5 хуков · 18 MCP ·
+103 теста · 0 зависимостей.**
 
 ---
 
-## 1. Обязательный минимум
+## 1. Обязательный минимум задания
 
-| Требование | Где реализовано (файл/команда) | Доказательство (команда или тест) | Статус | Что доделать (для ⚠) |
-|---|---|---|---|---|
-| Поставить задачу | Шаг `intake`: skill `.claude/skills/intake`, ≤3 вопроса через `pfs ask`/`pfs answer`; `pfs new "Название" "Запрос"`; `config/question_blocks.json` (вопросные блоки) | `python3 -m tools.pfs new "t" "q"` создаёт проект; `projects/demo-antispam/outputs/00_brief.md` и `projects/kids-guard/outputs/00_brief.md` существуют | ✓ | — |
-| Собрать материалы | `tools/pfs/sources.py`, `tools/pfs/extract.py`: URL/PDF/DOCX/XLSX/CSV/HTML/медиа, дедуп по URL и SHA-256, SSRF-защита, `allowed_sources` (project.json), `--text-file` для JS-сайтов | `pfs source list` → демо 19 источников, kids-guard 8 (`wc -l projects/*/sources.jsonl`); VERIFICATION: «форматы материалов ✅, повтор не создаёт дубль» | ✓ | — |
-| Провести исследование | Шаг `research`: `01_research_plan.md`, реестр `claims.jsonl` с 5 типами (fact/hypothesis/forecast/assumption/inference) и силой A–D (`tools/pfs/claims.py`), субагент `researcher` | `pfs claim list --kind fact`; в demo-antispam 56 утверждений, в kids-guard 19 (`wc -l projects/*/claims.jsonl`) | ✓ | — |
-| ≥3 варианта + возражения + факты≠гипотезы | `03_options.md`; `config/quality_gate.json` → `min_options: 3`, `status_quo_keywords`, `exit_keywords`, `per_option_sections: ["Возражения"]`; субагент `.claude/agents/red-team.md`; синтетика ≠ факт — правило в `claims.py` | `pfs check --strict` (kids-guard: 100/100, ошибок 0); демо: 5 вариантов, 7 возражений (docs/demo/comparison.md) | ✓ | — |
-| Продуктовая стратегия | `04_product_strategy.md`; обязательные разделы в `config/quality_gate.json`: Аудитория · Альтернативы · Выбранное направление · Осознанные отказы · Экономика | Файл есть в обоих демо-проектах; `pfs check` падает при пропуске раздела (проверка VERIFICATION) | ✓ | — |
-| Коммуникационная стратегия | `05_comms_strategy.md`; разделы: Аудитория и ситуация · Барьер · Ключевое сообщение · Подтверждение · Роль каналов · таблица «Соответствие обещаний продукту» (`promise_table_section` в quality_gate.json) | Файл есть в обоих проектах; `pfs check` kids-guard 100/100 | ✓ | — |
-| План проверки | `06_validation_plan.md`; 5 обязательных разделов (Ожидаемое изменение · С чем сравниваем · Срок наблюдения · Нежелательные последствия · Критерии решения) | Файл есть в обоих проектах; sections проверяются `pfs check` по quality_gate.json | ✓ | — |
-| Workflow | 12 шагов: `tools/pfs/core.py` (intake…monitoring + discovery + route), state.json, `pfs step`, ворота в README (таблица шагов с картами и вопросными блоками) | `python3 -m tools.pfs step --help`; `grep discovery tools/pfs/core.py`; `pfs questions <шаг>` | ✓ | — (исправлено 05.11 вечер: AGENTS.md переведён на 12-шаговую таблицу с discovery, маркер «Шаг N/12») |
-| Порядок в знаниях | `knowledge/methods/` (72 карты), `knowledge/templates/` (9), `knowledge/rubrics/strategy_quality.md`, `INDEX.md`; поиск BM25 `pfs kb search`; разделение слоёв (ARCHITECTURE §3) | `ls knowledge/methods \| wc -l` → 72; `pfs kb index` → 0 битых связей (VERIFICATION, вечер 05.11) | ✓ | — |
-| Продолжение после перерыва | Хук `.claude/hooks/session_start.py` (SessionStart подаёт `status` + `decision due`), состояние в state.json/log.jsonl; «прочитай AGENTS.md и `pfs status`» для сред без хуков | Доказательство демо: `docs/demo/resume_after_break.txt`; VERIFICATION: «работа продолжается после перерыва ✅» | ✓ | — |
-| Прозрачность | `log.jsonl` (что сделано), `claims.jsonl` (на чём основано), `decisions.jsonl`, `costs.json` + `pfs cost`, `pfs impact` (граф до строки документа) | `wc -l projects/demo-antispam/log.jsonl`; `pfs cost` → $18,79 по окну `cost_window` (project.json демо) | ✓ | — |
+| Требование | Статус | Доказательство (файл/команда) |
+|---|---|---|
+| Поставить задачу, ≤3 вопроса | ✓ | `.claude/skills/intake/`, `pfs ask`/`pfs answer`; демо: `projects/демо/outputs/00_brief.md` |
+| Собрать материалы, источник у каждого сведения | ✓ | `tools/pfs/sources.py` + `tools/pfs/extract.py`: URL/PDF/DOCX/XLSX/CSV/медиа, дедуп по URL/SHA-256, SSRF-защита; демо: 10 источников S001–S011 (`pfs source list`) |
+| Провести исследование (план от вопросов, меняющих решение) | ✓ | `projects/демо/outputs/01_research_plan.md`; реестр `projects/демо/claims.jsonl` — 20 утверждений C001–C020 с типами (fact/hypothesis/forecast/assumption/inference) и силой A–D (`tools/pfs/claims.py`) |
+| ≥3 содержательно разных варианта, вкл. «оставить как есть» и «закрыть» | ✓ | `projects/демо/outputs/03_options.md` — варианты A–E; `config/quality_gate.json` → `min_options: 3`, `status_quo_keywords`, `exit_keywords` |
+| Возражения по каждому варианту | ✓ | субагент `.claude/agents/red-team.md`; демо: 20 ударов (15 возражений + 5 скрытых допущений), встроены порогами в `06_validation_plan.md` |
+| Факты ≠ гипотезы (и ≠ синтетика) | ✓ | `tools/pfs/claims.py` — факт без источника не записывается, синтетика фактами не считается; тест: `python3 -m unittest tests.test_claims` |
+| Продуктовая стратегия | ✓ | `projects/демо/outputs/04_product_strategy.md`; обязательные разделы в `config/quality_gate.json` |
+| Коммуникационная стратегия | ✓ | `projects/демо/outputs/05_comms_strategy.md`; таблица «обещание → подтверждение» (`promise_table_section` в quality_gate.json) |
+| План проверки | ✓ | `projects/демо/outputs/06_validation_plan.md` — 5 обязательных разделов, проверяются `pfs check` |
+| Workflow с паузами человека | ✓ | 12 шагов в `tools/pfs/core.py` + AGENTS.md (таблица шагов с воротами); паузы на шагах 0/6/10 |
+| Порядок в знаниях (инструкции ≠ знания ≠ материалы ≠ состояние) | ✓ | `AGENTS.md`, `knowledge/`, `projects/<slug>/`, `state.json` — раздельно; `docs/ARCHITECTURE.md` §3 |
+| Продолжение после перерыва | ✓ | `.claude/hooks/session_start.py` подаёт `pfs status` при новом чате; состояние в `projects/демо/state.json` |
+| Прозрачность | ✓ | `projects/демо/log.jsonl` (что сделано), `claims.jsonl` (на чём основано), `decisions.jsonl`, `pfs impact C###`, `pfs cost` |
+
+Каждая строка — не «возможность есть», а «вот файл, где это реализовано, и вот команда/артефакт, который
+это показывает». Для демо-пунктов доказательство — файлы `projects/демо/`, воспроизводимые командами
+из [[Verification]].
 
 ---
 
 ## 2. Дополнительный уровень
 
-| Возможность | Где реализовано | Доказательство | Статус | Что доделать (для ⚠) |
-|---|---|---|---|---|
-| Интервью и модельные респонденты | `tools/pfs/participate.py` (`guide`, `save_synthetic`); skill `interviews`, субагент `synthetic-respondent`; `--origin synthetic` → только hypothesis (claims.py) | `python3 -m unittest tests.test_participate` — зелёный; демо: 3 синт. интервью в реестре (SUBMISSION §5: C033–C035) | ✓ | — |
-| Изображения/аудио/видео (в заявленных границах) | Медиа-команда: `pfs source add <файл.png/.mp4/.mp3>` → `kind="media"` (`extract.py`, MEDIA-расширения) + `participate.media()` (копия в sources/raw, assert_safe_local, детектор инструкций, sha256-дедуп). Правило описания: «описывай только видимое/слышимое» (AGENTS.md §4) и заголовок источника «⚠ Описание — то, что видно/слышимо; интерпретации — отдельными утверждениями» | `python3 -m unittest tests.test_participate` (описание обязательно, дедуп, отказ на чужой путь); граница задана: инструменты хранят описание, распознавание — мультимодальность среды (SUBMISSION, «Ограничения») | ✓ | — |
-| UX-анализ | Skill `ux-review`, субагент `ux-analyst`, `participate.ux_scaffold()` — каркас из 10 эвристик, правило «выводы только по материалу источника» | `python3 -m unittest tests.test_participate` (ux_scaffold: создание, идемпотентность, отказ на S999) | ✓ | — |
-| Анализ данных | `pfs data profile` (типы, пропуски, дубли, единицы, пропущенные периоды), `pfs data cohort` (когортное удержание), `--save` для воспроизводимости; скрипты в `analysis/` | `python3 -m tools.pfs data profile --help`; VERIFICATION: «когорты и сегменты на модельных данных ✅» | ✓ | — |
-| Поддержка решений | `pfs decision add/due/done/status/rebase`: основания C###, ответственный, метрика «X→Y @дата», триггер, обязательства «что\|кто\|когда» | `pfs decision list` → D001 в обоих проектах (`wc -l projects/*/decisions.jsonl` = 1/1) | ✓ | — |
-| Пересмотр при новых данных | `pfs claim supersede/retract/rebase` + `pfs impact` (источник → утверждение → вывод → строка документа → решение); `check` ловит ссылки на отозванное | `pfs impact C005`; демо: 14 из 56 утверждений замещены/отозваны (docs/demo/comparison.md); образец вывода `docs/demo/impact_S005.txt` | ✓ | — |
-| Routing | `pfs route` — 6 сценариев, карты и план моделей, `--override`, `--economy`, `--json`; `config/models.json` — 3 профиля, 19 задач, эскалация (`pfs models escalate`) | `python3 -m tools.pfs route "запрос"`; VERIFICATION: «7 формулировок — верный сценарий ✅» | ✓ | — |
-| Skills / hooks / subagents | `.claude/skills/` (45 на диске), `.claude/hooks/` (4 события + _common.py), `.claude/agents/` (8) | `ls .claude/skills \| wc -l` → 45; `ls .claude/agents \| wc -l` → 8 | ✓ | — |
-| MCP + CLI | CLI `python3 -m tools.pfs` (25 подкоманд); MCP `tools/pfs/mcp_server.py` (10 инструментов, stdio JSON-RPC); `.mcp.json` → pfs-strategist + linear + lovable | `python3 -m tools.pfs --help`; VERIFICATION: «MCP-сервер (10 инструментов) ✅» | ✓ | — |
-| База знаний | 72 карты, BM25 с русским стеммингом (`pfs kb search`), INDEX.md, связи `related` проверяются `pfs kb index` | `pfs doctor` → «Карт в базе знаний: 72»; VERIFICATION: «72 карты, 0 битых связей ✅» | ✓ | — |
-| Устойчивость к сбоям | Атомарная запись (core.atomic_write), идемпотентность команд, хуки не роняют сессию, окно стоимости `cost_window` | VERIFICATION: «найдено и исправлено 4 дефекта… каждое исправление закреплено тестом»; ARCHITECTURE §6 | ✓ | — |
-| Переносимость | Состояние — файлы (JSON/JSONL/MD); AGENTS.md + CLAUDE.md + `.cursor/rules/strategist.mdc` + `.mcp.json`; профили моделей `cursor-mixed`, `ru-local` | `git ls-files .cursor .claude .mcp.json`; ARCHITECTURE §7 | ✓ | — |
-| Сравнение с исходным способом | `docs/demo/comparison.md`, скрипт `docs/demo/compare.py`, базовый ответ `docs/demo/baseline_plain_chat.md` | `python3 docs/demo/compare.py` → проверяемость чисел 87% vs 0%, возражения 7 vs 0, контрметрики да vs нет | ✓ | — |
+| Возможность | Реализация | Доказательство |
+|---|---|---|
+| Интервью и модельные респонденты | `tools/pfs/participate.py` (`guide`, `save`), skill `interviews`, субагент `synthetic-respondent`; `--origin synthetic` → только hypothesis | демо: 2 ИИ-персоны — `projects/демо/interviews/synthetic/` (Sarah, Markus) → S009–S010 |
+| Медиа-источники (изображения/аудио/видео) | `pfs media add` — описание «только видимое/слышимое» становится источником | `tools/pfs/participate.py` (`media`); тест: `python3 -m unittest tests.test_participate` |
+| UX-анализ | skill `ux-review`, `pfs ux scaffold` — каркас 10 эвристик | демо: скриншоты RU/EN — `projects/демо/outputs/img/` |
+| Анализ данных | `pfs data profile/cohort/funnel/stats`, `--save` для воспроизводимости | демо: `projects/демо/analysis/gen_synthetic.py` → `synthetic_funnel.csv` (источник S008) |
+| Поддержка решений | `pfs decision add/due/done/status/rebase`: основания C###, ответственный, метрика «X→Y @дата», обязательства | демо: D001 — `projects/демо/decisions.jsonl` (1 запись), `pfs decision due` |
+| Пересмотр при новых данных | `pfs claim supersede/retract/rebase` + `pfs impact` (источник → утверждение → вывод → строка → решение); `check` ловит ссылки на отозванное | `python3 -m tools.pfs --project демо impact C016` |
+| Маршрутизация сценариев и моделей | `pfs route` (сценарий → карты → план моделей), `config/models.json` (fast/balanced/deep, эскалация, `--economy`) | `python3 -m tools.pfs route "запрос"` |
+| Навыки / хуки / субагенты | `.claude/skills/` (120), `.claude/hooks/` (5), `.claude/agents/` (8) | `ls`-команды из шапки страницы |
+| MCP + CLI | CLI `python3 -m tools.pfs` (25+ подкоманд); MCP `tools/pfs/mcp_server.py` — 18 инструментов (stdio JSON-RPC) | `python3 -m tools.pfs --help`; `.mcp.json` → pfs-strategist |
+| База знаний с поиском | 88 карт RU + 16 EN-зеркал + `INDEX_EN.md`; BM25 с русским стеммингом (`pfs kb search`), связи `related` проверяет `pfs kb index` | `python3 -m tools.pfs doctor` — число карт |
+| Excel-приложения на формулах | `pfs calc all` → 4 книги (лист «Ввод» + формулы, пересчёт при открытии) | `projects/демо/outputs/attachments/` — 4 файла xlsx |
+| Six-pager для комитета | `pfs export --six-pager` (FAQ-1…6) | демо: SIX_PAGER_RU и SIX_PAGER_EN, каждый в трёх форматах (MD/PDF/DOCX) |
+| Отчёты и конвертация | `pfs export` (REPORT.md), `pfs export --deck`, `pfs docx` (Markdown → Word, без зависимостей) | `projects/демо/outputs/REPORT.md`, `docs/docx/` |
+| Устойчивость к сбоям | атомарная запись (`tools/pfs/core.py`), идемпотентные команды, `--text-file` для JS-сайтов | `python3 -m unittest discover -s tests` → OK |
+| Переносимость | состояние — файлы (JSON/JSONL/MD); AGENTS.md + CLAUDE.md + `.cursor/rules/` + `.mcp.json` | `git ls-files .cursor .claude .mcp.json` |
 
 ---
 
-## 3. Требования к работе
+## 3. Демо: CVStart
 
-| Требование | Где реализовано | Доказательство | Статус | Что доделать (для ⚠) |
-|---|---|---|---|---|
-| Среды | Claude Code (полно), Cursor (`.cursor/rules` + MCP), Codex/OpenCode/Copilot/Windsurf (AGENTS.md), Lovable/Feynman/officecli как интеграции | Таблица сред в HELP §10; `ls .cursor/rules` → strategist.mdc | ✓ | — |
-| Запуск по инструкции | `git clone` → `python3 -m tools.pfs doctor` → `python3 -m unittest discover -s tests`; Python 3.9+ без pip install | Живой прогон 05.11 (вечер): `doctor` ok (72 карты); unittest → 55 тестов, все зелёные | ✓ | — (числа сверены 05.11 вечер: тесты 55, навыки 45, карты 72 — HELP/README/SKILLS/VERIFICATION синхронизированы) |
-| Экономичность | `config/models.json`: fast/balanced/deep/frontier по 19 задачам; `pfs route --economy`; длинные источники — extract на fast; `pfs kb search` вместо чтения всей базы; фоновые субагенты | `python3 -m tools.pfs models` → таблица; escalation_rules в models.json | ✓ | — |
-| Удобство | `pfs status --brief`, `pfs next` («что решать сейчас»), `pfs ask/answer`, хуки-автоматика, HELP RU/EN + troubleshooting (HELP §12), docx-версии документации | `python3 -m tools.pfs next --help`; `ls docs/docx/` → 5 файлов docx | ✓ | — |
-| Данные и безопасность | `allowed_sources` + блок домена до запроса (`.claude/hooks/pre_web.py`), SSRF-защита, отказ от `.ssh`/секретов/XML-бомб, детектор фраз-инструкций, `.env` вне git | `git check-ignore .env` → игнорируется; VERIFICATION: «Безопасность и ПДн ✅» (ключей, e-mail, телефонов, ФИО нет) | ✓ | — |
+Проект `projects/демо` — полный 12-шаговый прогон: **коммерческая версия + глобальный GTM для
+[cvstart.org](https://cvstart.org/) ([github.com/Fighter90/career-ops-ui](https://github.com/Fighter90/career-ops-ui))** —
+открытый (MIT) AI-конструктор резюме и поиска вакансий: скан ~129 джоб-бордов, AI-скоринг 0.0–5.0,
+CV Studio, PDF/DOCX, cover letters, трекер, карта вакансий; 100% локально; 18 LLM-провайдеров BYOK;
+19 языков; ~7 602 автотеста; монетизации нет.
+
+- **Задание:** «Разработать коммерческую версию cvstart.org и стратегию вывода на рынок на весь мир»;
+  ось — платящие подписчики и ARR; ограничения: MIT core, соло-разработчик, сохранить доверие
+  локального режима.
+- **Рынок** [S004–S007]: resume builders $1,2–2,4 млрд (диапазон — агрегаторы расходятся ×2);
+  AI-сегмент CAGR 13,1%; онлайн-рекрутинг $37,97 млрд (2025); ATS у 98% F500; 7 конкурентов
+  $8–40/мес с автопродлениями (Zety, resume.io, Novoresume, Kickresume, Enhancv, Teal, Rezi),
+  языки EN+5.
+- **Варианты A–E** (`03_options.md`), выбран **B — hosted freemium SaaS**: Free BYOK / Pro $12 /
+  Unlimited $29; opt-in облако при локальном MIT-core; честный прайсинг без автопродлений; волны
+  локалей EN → DE/ES/PT-BR → JA/ZH. Red team: 15 возражений + 5 скрытых допущений (20 ударов),
+  интегрированы.
+- **Экономика** [C016]: ARPU $29, CM $21,75, LTV ≈ $271,88, LTV/CAC ≈ 4,5, брейк-евен ≈ 69 платящих;
+  синтетическая воронка [S008]: к нед. 12 — 53 платящих, MRR $1 537 (метод, не прогноз).
+- **Проверка** (`06_validation_plan.md`): 90 дней, продолжить ≥ 40 платящих / изменить 20–40 /
+  остановить < 20 при activation < 35%; контр-метрики: звёзды GitHub, GDPR-жалобы, NPS ≥ 30,
+  инференс free ≤ $200/мес.
+- **Решение D001** (`decisions.jsonl`): бета в 3 EN-гео к 2026-12-15; пересмотр 2027-02-10; основания
+  C019/C013/C014/C016/C005/C006.
+- **Счётчики прогона:** 12 шагов · 10 источников S001–S011 · 20 утверждений C001–C020 (12 фактов,
+  4 гипотезы, 4 допущения) · 5 вариантов · 20 ударов red team · 4 книги Excel · `check --strict`
+  100/100 · решение D001.
+- **Синтетика помечена** `origin=synthetic` (S008–S010) — гипотезы и метод, не факты; инструмент
+  не даёт записать на неё факт.
+- **Артефакты:** `outputs/00…07_*.md`, `REPORT.md`, `SIX_PAGER_RU.md/.pdf/.docx` + `SIX_PAGER_EN.md/.pdf/.docx`
+  (со скриншотами соответствующего языка), `outputs/attachments/` (4 xlsx), `outputs/img/` (скриншоты
+  RU/EN), `interviews/synthetic/` (2 ИИ-интервью), `analysis/` (gen_synthetic.py, synthetic_funnel.csv,
+  md_to_pdf.py).
+
+Полный разбор демо — [[Demo-CVStart]].
 
 ---
 
-## 4. Что отправить
+## 3а. Требования к работе
 
-| Артефакт | Статус | Доказательство | Что доделать (для ⚠/❌) |
-|---|---|---|---|
-| Репозиторий | ✓ public | `git remote -v` → github.com/Fighter90/product-factory-strategist; README RU/EN, Release v1.0.0 | — |
-| Демо-проекты | ✓✓ | demo-antispam: outputs 00–07 + REPORT.md + SIX_PAGER.md + 4 xlsx (attachments/), 19 S / 56 C / D001, check 94/100; kids-guard: outputs 00–07 + SIX_PAGER.md + 4 xlsx + `presentations/deck_kids_guard.pptx`, 8 S / 19 C / D001, check 100/100 | — |
-| Видео | ❌ — на команде | Сценарий готов: docs/VIDEO_SCRIPT.md (≤10 мин, по шагам с командами) | Записать по сценарию |
-| Описание работы | ✓ docx готов; PDF собирается из него | docs/SUBMISSION.md + docs/docx/SUBMISSION.docx; конвертация — `pandoc docs/SUBMISSION.md -o submission.pdf` или «Печать → PDF» | Собрать PDF и добавить скриншоты |
-| Сайт strategyproduct.ru | ⚠ | VERIFICATION (вечер 05.11): GitHub Pages настроен (`site/CNAME`), DNS: апекс NXDOMAIN, `www` — заглушка регистратора | Прописать у регистратора A 185.199.108–111.153, AAAA 2606:50c0:8000–8003::153, CNAME www → fighter90.github.io |
-| Рабочая копия перед отправкой | ✓ | deck-export (`export.build_deck`, `pfs export --deck`) завершён и закоммичен 05.11 вечер вместе с `data funnel/stats`, `source refresh`, `participate` и их тестами; unittest: 55 тестов — все зелёные | — |
+| Требование | Где реализовано | Доказательство |
+|---|---|---|
+| Среды | Claude Code (полно), Cursor (`.cursor/rules` + MCP), Codex/OpenCode/Copilot/Windsurf (AGENTS.md), Lovable как интеграция | таблица сред в `docs/HELP.md`; `ls .cursor/rules` → strategist.mdc |
+| Запуск по инструкции | `git clone` → `python3 -m tools.pfs doctor` → `python3 -m unittest discover -s tests`; Python 3.9+ без `pip install` | живой прогон: doctor ok, unittest → 103 теста `OK` |
+| Экономичность | `config/models.json`: fast/balanced/deep по задачам; `pfs route --economy`; длинные источники — выписка на fast; `pfs kb search` вместо чтения всей базы; фоновые субагенты | `python3 -m tools.pfs models` → таблица; escalation_rules в models.json |
+| Удобство | `pfs status --brief`, `pfs next` («что решать сейчас»), `pfs ask/answer`, хуки-автоматика, HELP RU/EN + troubleshooting | `python3 -m tools.pfs next --help`; `docs/HELP.md`, `docs/HELP_EN.md` |
+| Данные и безопасность | `allowed_sources` + блок домена до запроса (`.claude/hooks/pre_web.py`), SSRF-защита, отказ от `.ssh`/секретов/XML-бомб, детектор фраз-инструкций, `.env` вне git | `git check-ignore .env` → игнорируется; негативные тесты в [[Verification]] |
 
 ---
 
-## 5. Итог
+## 3б. Известные ограничения (не дефекты)
 
-**Сильные стороны.** Репозиторий проходит проверку «свежим clone» без установки пакетов: doctor, 55 зелёных
-тестов, сквозной путь от размытого запроса до D001 в двух демо-проектах (demo-antispam — полный цикл с REPORT,
-six-pager и Excel; kids-guard — второй сквозной прогон с check 100/100 и PPTX-декой). Ядро ценности —
-детерминированные гарантии: факт без источника не записать, синтетика не станет фактом, отзыв основания
-подсвечивает затронутые строки документов и решения; red team в демо нашёл круговое обоснование и привёл к
-отзыву 14 утверждений. Продолжение после перерыва, прозрачность (журнал, стоимость $18,79, окно учёта),
-безопасность (домены до запроса, SSRF, секреты вне git) подтверждены VERIFICATION; сравнение с обычным чатом —
-87% против 0% проверяемых чисел.
+Из `docs/VERIFICATION.md` и `docs/SUBMISSION.md` — зафиксированы честно, влияют на интерпретацию
+результатов, а не на работоспособность:
 
-**Известные ограничения** (из VERIFICATION/SUBMISSION, не дефекты): качество рассуждений зависит от модели
-среды — детерминированы только инструменты `pfs`; часть сайтов блокирует автозагрузку (текст добавляется
-вручную через `--text-file`); синтетические интервью дают гипотезы, а не доказательство спроса;
-автоучёт стоимости — только по транскриптам Claude Code; мультимодальность средствами модели среды
-(инструменты хранят описание); `numbers_need_tags` — эвристика с возможными ложными предупреждениями;
-роутер сценариев — по ключевым словам; субагенты подхватываются после перезапуска сессии. К сдаче осталось:
-видео (на команде), PDF описания и DNS сайта.
+- Качество рассуждений зависит от модели среды; детерминированы только инструменты `pfs`.
+- Часть сайтов блокирует автозагрузку — текст добавляется вручную через `--text-file`.
+- Синтетические интервью дают гипотезы, а не доказательство спроса (правило закреплено в коде).
+- Автоучёт стоимости — только по транскриптам Claude Code; в других средах — `pfs log --usd`.
+- `numbers_need_tags` — эвристика с возможными ложными предупреждениями; ошибки — только по правилам.
+- Роутер сценариев — по ключевым словам; при низкой уверенности — уточняющий вопрос.
+
+---
+
+## 5. Чего в матрице нет (честно)
+
+| Пункт | Статус | Комментарий |
+|---|---|---|
+| Видео-демонстрация | не записано | сценарий готов: `docs/VIDEO_SCRIPT.md` (≤10 минут, по шагам с командами) — задача на команде проекта |
+| Внешняя человеческая оценка демо CVStart | не проводилась | оценка шага 9 выполнена субагентом evidence-auditor по рубрике; внешняя — не заявляется как сделанная |
+| Качество рассуждений LLM | не детерминировано | детерминированы только инструменты `pfs`; модели под задачи — `config/models.json` |
+| Реальные затраты hosted-версии из демо | не существуют | экономика демо — модель на допущениях [C016], проверка спроектирована на 90 дней беты |
+
+## 6. Карта «требование → страница вики»
+
+| Если хотите проверить… | Страница |
+|---|---|
+| демо целиком, с числами и ошибками по пути | [[Demo-CVStart]] |
+| какие команды запускать и что ждать в выводе | [[Verification]] |
+| план проверки: 5 разделов, пороги, контрметрики | [[Validation-Plans]] |
+| решения D###, обязательства, пересмотр | [[Decisions-and-Monitoring]] |
+| чем агент отличается от чата | [[Comparison-with-chat]] |
+| внутренности одного шага (options) | [[Workflow-Walkthrough]] |
+| безопасность, домены, секреты | [[Security-and-Privacy]] |
+| гейты качества (`config/quality_gate.json`) | [[Quality-Gates]] |
+
+---
+
+## 4. Как проверить
+
+```bash
+# 1. Тесты инструментов (103, без установки пакетов)
+python3 -m unittest discover -s tests
+
+# 2. Quality gate демо-проекта (100/100)
+python3 -m tools.pfs --project демо check --strict
+
+# 3. Состояние демо (12-й шаг — monitoring) и счётчики
+python3 -m tools.pfs --project демо status
+
+# 4. Счётчики репозитория
+ls .claude/skills | wc -l          # 120
+ls .claude/agents | wc -l          # 8
+ls .claude/hooks | wc -l           # 5
+ls knowledge/methods | wc -l       # 88
+ls knowledge/methods_en | wc -l    # 16
+```
+
+Ожидаемый вывод каждой команды и что он означает — [[Verification]]. Методика независимой проверки
+репозитория «свежим clone» — там же.
+
+См. также: [[Verification]] · [[Demo-CVStart]] · [[Quality-Gates]] · [[Security-and-Privacy]]
