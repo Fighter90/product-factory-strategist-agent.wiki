@@ -25,7 +25,7 @@ Summary: **12 steps · 88 RU cards + 16 EN mirrors · 120 skills · 8 subagents 
 | Requirement | Status | Proof (file/command) |
 |---|---|---|
 | Set the task with ≤3 questions | ✓ | `.claude/skills/intake/`, `pfs ask`/`pfs answer`; demo: `projects/демо/outputs/00_brief.md` |
-| Collect materials; every material statement has a source | ✓ | `tools/pfs/sources.py` + `tools/pfs/extract.py`: URL/PDF/DOCX/XLSX/CSV/media, dedup by URL/SHA-256, SSRF protection; demo: 10 sources S001–S011 (`pfs source list`) |
+| Collect materials; every material statement has a source | ✓ | `tools/pfs/sources.py` + `tools/pfs/extract.py`: URL/PDF/DOCX/XLSX/CSV/media, dedup by URL/SHA-256, SSRF protection; demo: 10 sources (S001–S011; S003 deduped into S006) (`pfs source list`) |
 | Conduct research (plan built from decision-changing questions) | ✓ | `projects/демо/outputs/01_research_plan.md`; registry `projects/демо/claims.jsonl` — 20 claims C001–C020 with types (fact/hypothesis/forecast/assumption/inference) and grades A–D (`tools/pfs/claims.py`) |
 | ≥3 substantively different options, incl. "status quo" and "shut down" | ✓ | `projects/демо/outputs/03_options.md` — options A–E; `config/quality_gate.json` → `min_options: 3`, `status_quo_keywords`, `exit_keywords` |
 | Objections against every option | ✓ | subagent `.claude/agents/red-team.md`; demo: 20 hits (15 objections + 5 hidden assumptions), built in as thresholds in `06_validation_plan.md` |

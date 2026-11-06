@@ -22,7 +22,7 @@ Higgsfield, Feynman) are optional and configured separately.
 
 **Does it only work in Claude Code?**
 No. The process and commands work everywhere (via `AGENTS.md`); in Claude Code you additionally get
-5 hooks, 8 subagents, and 120 skills. Environment comparison — table below.
+4 hook events (+ `_common.py`), 8 subagents, and 120 skills. Environment comparison — table below.
 
 ## Process
 

@@ -165,7 +165,7 @@ A real record from the demo project (CVStart, [[Demo-CVStart-EN]]):
  "basis": "source", "quote": "scans ~129 job boards…", "grade": "B", "status": "active"}
 ```
 
-The demo project after a full run: 10 sources S001–S011, 20 claims C001–C020, 5 options A–E
+The demo project after a full run: 10 sources (S001–S011; S003 deduped into S006), 20 claims C001–C020, 5 options A–E
 + 20 red-team hits, decision D001, `pfs check --strict` → **100/100**.
 
 ## 6. Context and memory

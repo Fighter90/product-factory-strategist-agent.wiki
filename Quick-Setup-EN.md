@@ -133,7 +133,7 @@ Full reference — [[CLI-Reference-EN]].
 | `config/question_blocks.json` | per-step question blocks | agent owner |
 | `.claude/agents/` | 8 subagents | maintainer |
 | `.claude/skills/` | 120 skills | maintainer / library |
-| `.claude/hooks/` | 5 hooks + error log | maintainer |
+| `.claude/hooks/` | 4 hook events + `_common.py` + error log | maintainer |
 | `projects/<slug>/` | task materials: `sources/`, `outputs/`, `analysis/`, `interviews/` | agent, during work |
 | `projects/<slug>/state.json`, `claims.jsonl`, `decisions.jsonl`, `log.jsonl` | task state | only via `pfs` |
 | `.env` | integration keys | you; the file is not committed |

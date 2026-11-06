@@ -1,4 +1,4 @@
-> Источник: https://github.com/Fighter90/product-factory-strategist/blob/main/docs/HELP_EN.md
+> Source: https://github.com/Fighter90/product-factory-strategist/blob/main/docs/HELP_EN.md
 
 # Help: How to use the Product Factory Strategist agent
 
