@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Quick-Setup]]
+- [[Quick-Start-Testing]]
 - [[FAQ]]
 - [[Roadmap]]
 
