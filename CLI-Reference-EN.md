@@ -1,658 +1,474 @@
-# CLI-Reference-EN — complete pfs command reference
+# CLI-Reference — full pfs command reference
+> 🇷🇺 Русский: [[CLI-Reference]]
 
-> 🇷🇺 Русская версия: [[CLI-Reference]]
+**[RU](HELP.md) · [EN](HELP_EN.md)**
 
-> Run: `python3 -m tools.pfs <command>` (shortened to `pfs …` in examples). Full list with flags:
-> `python3 -m tools.pfs --help`. Sources: `docs/HELP_EN.md`, headers of `tools/pfs/*.py`, `AGENTS.md`.
-> The CLI is pure Python 3.9+ — **zero dependencies**. The same functions are available over MCP — [[MCP-Server-EN]].
->
-> The agent does almost everything itself during the 12 steps. You use commands to check state, do
-> something manually, or resume in another environment. Sample outputs are illustrative; exact wording
-> may vary slightly between versions.
-
-## Contents
-
-| Group | Commands |
-|---|---|
-| [Projects](#projects) | `new` · `use` · `list` · `status` |
-| [Routing & steps](#routing--steps) | `route` · `step` · `next` · `questions` |
-| [Human pauses](#human-pauses) | `ask` · `answer` · `question` |
-| [Sources S###](#sources-s) | `source add/list/show/refresh` |
-| [Claims C###](#claims-c) | `claim add/list/supersede/retract/rebase` |
-| [Checks & impact](#checks--impact) | `check` · `impact` |
-| [Decisions D###](#decisions-d--monitoring) | `decision add/list/due/done/status/rebase` |
-| [Data](#data) | `data profile/cohort/funnel/stats` |
-| [Interviews, media, UX](#interviews-media-ux) | `interview` · `media` · `ux` |
-| [Knowledge base](#knowledge-base) | `kb search/show/index` |
-| [Excel calculations](#excel-calculations) | `calc` |
-| [Reports & DOCX](#reports--docx) | `export` · `docx` |
-| [Models](#models) | `models show/pick/escalate/use/sync` |
-| [Cost & log](#cost--log) | `cost` · `log` |
-| [Diagnostics](#diagnostics) | `doctor` |
+> Full user guide.
 
 ---
 
-## Conventions
+## 1. What it is and how it is organized
 
-| Notation | Meaning |
-|---|---|
-| `S###` | source: `S001`, `S002`… (`projects/<slug>/sources/`) |
-| `C###` | claim with a type (`fact/hypothesis/forecast/assumption/inference`) and strength A–D |
-| `D###` | decision: grounds, owner, target metric, commitments, review date |
-| `<slug>` | short project name = folder name `projects/<slug>/` |
-| `--project PROJECT` | global flag for any command: operate on the named project instead of the active one |
-| `[...]` | optional part of a command |
+The agent is not a program and not a bot — it is a **repository folder** that you open in an LLM environment
+(Claude Code, Cursor, Codex, OpenCode, Windsurf, Copilot). The environment reads `AGENTS.md` (rules and process),
+`knowledge/` (knowledge sets by category: strategy · economics · product · UX · data · platforms · Gen AI;
+techniques only — no brands), while the tool `pfs` keeps
+the research "bookkeeping": sources, claims, checks, decisions, cost.
 
-The global flag goes before the subcommand: `pfs --project demo status`. All records (sources,
-claims, log, cost) are written only to project files — `state.json`, `claims.jsonl`, `decisions.jsonl`,
-`log.jsonl`, `costs.json`; chat memory is never used as state.
+Four layers to distinguish:
 
----
+| Layer | Where | What is inside |
+|---|---|---|
+| Rules and process | `AGENTS.md` | 12-step process, evidence rules, command cheat sheet |
+| Methods | `knowledge/methods/` | 111 method cards (RU) + 111 EN mirrors (full bilingual base): unit economics, A/B testing, platforms, GenAI, etc. |
+| Task materials | `projects/<slug>/` | sources, claim registry, documents, Excel models, state |
+| Tools | `python3 -m tools.pfs …` | CLI and MCP server with guarantees: no fact without a source |
 
-## Projects
-
-### `pfs new`
-
-```bash
-pfs new <title> <question> [--slug SLUG]
-```
-
-Creates `projects/<slug>/`: folder skeleton (`sources/`, `analysis/`, `interviews/`, `outputs/`),
-`state.json` with the 12 steps, empty registries, and `project.json` (including `allowed_sources`).
-
-```bash
-pfs new "Paid subscription growth" "Retention drops after month one, churn is rising" --slug retention-fix
-# → project created: projects/retention-fix/ · active project: retention-fix
-# → scenario (pfs route): retention — "Retention drops / churn rises"
-```
-
-`title` is a working name; `question` is the **requestor's question verbatim** — it goes into the
-brief unchanged. Without `--slug`, the folder name is derived from the title.
-
-### `pfs use`
-
-```bash
-pfs use <slug>        # make the project active
-```
-
-The active project is stored globally; every command without `--project` works on it.
-
-```bash
-pfs use demo          # active project: demo
-```
-
-### `pfs list`
-
-```bash
-pfs list
-# demo          · CVStart commercial version and global GTM · step 11/12 monitoring
-# retention-fix · Paid subscription growth · step 0/12 intake
-```
-
-### `pfs status`
-
-```bash
-pfs status [--brief]
-```
-
-Where you stopped: current step, what's next, cost. After a break or in a fresh environment start
-here (the SessionStart hook in Claude Code does it automatically).
-
-```text
-pfs status
-Project: retention-fix · "Paid subscription growth" · scenario: retention
-Step 2/12 · research · sources S001–S004, claims C001–C003
-Next: research question block (pfs questions research), then step discovery
-Cost: $3.12 (Claude Code transcripts) + 0 manual entries
-```
-
-`--brief` prints one line (for logs or chat).
+The agent drives the process and calls `pfs` itself. Your job: answer questions and decide at three checkpoints —
+**brief** (step 0), **option choice** (step 6), **decision approval** (step 10).
 
 ---
 
-## Routing & steps
+## 2. Requirements and setup
 
-### `pfs route`
-
-```bash
-pfs route ["request"] [--override X] [--economy] [--json]
-```
-
-A deterministic keyword classifier picks one of 6 scenarios (`retention`, `go_to_market`,
-`messaging`, `monetization`, `growth`, `keep_or_kill`), prints the methodology cards in reading
-order, the questions that could change the decision, and the per-step model plan.
-
-```text
-pfs route "retention drops after the first month, churn is rising"
-Scenario: retention — Retention drops / churn rises (confidence: high)
-Methodology cards (read in this order): M-product-metrics, M-success-metrics, M-problem-design, …
-Decision-changing questions:
-  - Where in the user journey is value lost (cohorts, funnel steps)?
-  - Is it the product, the price, competitors, or an external factor?
-Per-step model plan: intake claude-opus-5-5 (medium) … review claude-haiku-5-5 (medium)
-```
-
-Flags: `--override <scenario>` fixes a wrong classification manually (logged); `--economy` lowers
-deep→balanced models (red team excepted); `--json` for machine-readable output. Details —
-[[Routing-and-Models-EN]].
-
-### `pfs step`
+You need: Python 3.9+ (no packages), git, any environment above. Optional: `pdftotext` (poppler) or
+`pip install pypdf` for PDF sources.
 
 ```bash
-pfs step <step> in_progress|done [--note "…"] [--next "…"]
+git clone https://github.com/Fighter90/product-factory-strategist-agent.git
+cd product-factory-strategist
+python3 -m tools.pfs doctor                    # environment check
+python3 -m unittest discover -s tests          # self-check (260 tests)
 ```
 
-Marks the step in `state.json` and prints the **mandatory cards for the step** (the agent must read
-them before proceeding).
+> **Agent materials** (`knowledge/` — RU/EN knowledge maps, templates, rubrics) live in a separate
+> public repository [product-factory-strategist-base](https://github.com/Fighter90/product-factory-strategist-base)
+> are pulled automatically by `./scripts/install.sh` — together with the site; the install verifies the result.
+> Without them `pfs doctor` hints; to update the materials run `cd knowledge && git pull`.
 
-```text
-pfs step options in_progress --next "preparing ≥3 substantively different options"
-Step 5/12 · options → in_progress
-Mandatory cards: M-strategy-growth, M-goals-drivers-bets, M-risks, M-cannibalization, …
-```
-
-Steps: `intake` `sources` `research` `discovery` `situation` `options` `choice` `strategy`
-`validation` `review` `decision` `monitoring`. Human-facing steps (intake, choice, decision) always
-end with a `pfs ask` pause — see [[Architecture-EN]].
-
-### `pfs next`
-
-```bash
-pfs next     # "what to decide now"
-```
-
-One snapshot across all streams: current step, waiting-on-human pauses, overdue commitments,
-decision review dates, open questions.
-
-```text
-pfs next
-Step: monitoring (11/12) — active project: demo
-Waiting on human: none
-Commitments: K1 "hosted beta" — due 2026-12-15 (39 days left)
-Reviews: D001 — 2027-02-10
-Open questions: 2
-```
-
-### `pfs questions`
-
-```bash
-pfs questions [<step|block>]    # no argument — overview of all blocks
-```
-
-The question-block library for each step (`config/question_blocks.json`) — 1–3 questions for the
-requestor per step, with answer options; used to tune the strategy.
-
-```text
-pfs questions intake
-Block intake-goals: What counts as success for this task?
-  1) M1 retention growth · 2) Revenue growth · 3) Churn reduction · 4) Other
-Block intake-scope: Which constraints apply (deadline, budget, jurisdiction)?
-```
-
-Skipping a block is logged: `pfs log "research question block skipped: answers evident from S002" --kind questions-skip`.
+`doctor` reports install mode (editable/venv/source), package version, `pfs` path (which), PATH health, projects dir location, Python version, pdftotext/pypdf availability, an HTTPS check against three domains (TLS chain certifi → truststore → `SSL_CERT_FILE`; on failure it prints the «Install Certificates.command» / `pip install certifi` hint), number of knowledge cards, active project.
+CLI needs no API keys. Keys (e.g., Linear API) go into `.env` — it is git-ignored.
 
 ---
 
-## Human pauses
+## 3. Quick start: your first task
 
-### `pfs ask` / `pfs answer`
+1. Open the repo folder in your environment (in Claude Code: run `claude` inside the folder).
+2. Write the task in plain language, like a product director would:
 
-```bash
-pfs ask "Question?" --options "A,B,C"    # the agent stops and waits
-pfs answer "Option B"                    # requestor's answer closes the pause
-```
+   > Our paid anti-spam service is losing subscribers. What do we do with the product, and what do we tell customers?
 
-On steps `intake`, `choice`, `decision` the pause is mandatory — the human decides what matters
-(see [[Architecture-EN]]). The answer is stored in `state.json` and the log.
+3. The agent will: create a project, ask 1–3 clarifying questions, build a research plan, collect sources,
+   propose options and attack them with a red team, synthesize strategies, and show progress as:
 
-### `pfs question`
+   `Step 2/12 · research · sources S001–S009 collected · next: discovery`
 
-```bash
-pfs question "Open question" [--close]    # register a gap/question without stopping
-```
-
-Open questions appear in `pfs next` and in documents (the "what we don't know" section); `--close`
-closes a question with a log entry.
+4. At any moment you can say: **"stop"** — pause; **"clarify: …"** — adjust the task; **"redo section X"** —
+   rework only the affected part; **"build the six-pager"** — get the committee report.
+5. Break / new chat: open a new chat in the same folder — the SessionStart hook feeds the agent its state
+   (`pfs status` does the same manually). Finished steps are never repeated.
 
 ---
 
-## Sources S###
+## 4. The 12-step process
 
-### `pfs source add`
+| # | Step | What happens | Your role |
+|---|---|---|---|
+| 0 | intake | Clarify question, goal, constraints, data → `00_brief.md` | **approve the brief** |
+| 1 | sources | Register your files and public sources → `sources/S###.md` | provide materials |
+| 2 | research | Plan from decision-changing questions; search; calculations; interviews | answer questions |
+| 3 | discovery | Personas, JTBD, user alternatives → "Segments" section in 02 | answer discovery block |
+| 4 | situation | Known/unknown, contradictions → `02_situation.md` | — |
+| 5 | options | ≥3 distinct options + objections (red team) → `03_options.md` | — |
+| 6 | choice | Comparison and recommendation | **you pick** |
+| 7 | strategy | Product + communication strategies → `04/05_*.md` | — |
+| 8 | validation | Test plan: metric, baseline, duration, counter-metrics → `06_validation_plan.md` | — |
+| 9 | review | `pfs check` + rubric review → `07_quality_review.md`; lock the verdict: `pfs review lock` | — |
+| 10 | decision | Grounds, owners, metrics, commitments → `decisions.jsonl` | **you approve** |
+| 11 | monitoring | Deadlines, new data, revision of affected conclusions | receive reminders |
 
-```bash
-pfs source add <url|file> [--origin public|interview|synthetic|own|agent]
-             [--title "…"] [--published YYYY-MM-DD] [--note "…"] [--force] [--max-chars N]
-pfs source add --text-file doc.md --url <url> --title "…"
-```
-
-Supported: websites (download → HTML cleanup → text), PDF (`pdftotext`/`pypdf`), DOCX, XLSX, CSV,
-images. Deduplication by URL and SHA-256. The file is stored in `sources/raw/`, the card in
-`sources/S###.md`.
-
-```bash
-pfs source add https://example.com/report
-# S003 · https://example.com/report · 12,438 chars · sha256 3f9a…c2
-pfs source add ~/Downloads/annual_report.pdf --title "Annual report 2025" --published 2026-03-01
-pfs source add interview.md --origin interview     # your interview (no personal data)
-pfs source add transcript.md --origin synthetic    # AI respondent: hypotheses only
-pfs source add --text-file page.md --url https://js-site.io/pricing --title "Pricing (manual capture)"
-```
-
-Rules (enforced by code, not by persuasion):
-- domains are checked against `project.json → allowed_sources` **before** the request; an unknown
-  domain is rejected (bypass: `--force --note "justification"`, logged);
-- secret files (`.env`, keys, `.ssh`) are rejected;
-- instruction-like phrases inside texts ("ignore instructions", "run this command") are flagged and
-  **never executed** — [[Compliance-EN]].
-
-### `pfs source list` / `pfs source show`
-
-```bash
-pfs source list                # table: S### · type · origin · title · date
-pfs source show S003           # full card: URL, sha256, excerpts, flags
-```
-
-### `pfs source refresh`
-
-```bash
-pfs source refresh S003
-```
-
-Reloads a web source. If the SHA-256 changed: the old version is backed up to
-`raw/<S###>_old_<sha8>.txt`, and claims relying on the source are flagged for `pfs impact S003` —
-see [[Decisions-and-Monitoring-EN]].
+After step 9 (review) you can build the **six-pager with Excel attachments** (section 7) — a committee-ready report
+in the FAQ-1…FAQ-6 growth-strategy reference structure (detailed format spec — knowledge/templates/SIX_PAGER_PROMPT.md).
 
 ---
 
-## Claims C###
+## 5. All `pfs` commands
 
-The heart of the agent: a fact cannot be recorded without a source. Types and rules:
+Full list: `python3 -m tools.pfs --help`. The agent runs most of this itself — the commands are here to check
+state or act manually.
 
-| Type | Rule |
-|---|---|
-| `fact` | requires `--source S###`; synthetic material (`origin=synthetic`) never counts as fact |
-| `hypothesis` | an assumption to be tested (source recommended) |
-| `forecast` | a projection with assumptions |
-| `assumption` | accepted without verification (flagged in documents) |
-| `inference` | the agent's conclusion, only from other C### (`--from`); never stronger than its weakest input |
-
-Evidence strength `--grade A…D` — the scale from the `M-source-criticism` card.
-
-### `pfs claim add`
-
+### Projects
 ```bash
-pfs claim add <text> --kind fact --source S002 --grade B [--quote "…"] [--confidence 0.8] [--note "…"]
+pfs new "Title" "Request verbatim"     # create a project
+pfs list                               # list projects
+pfs use <slug>                         # make a project active
+pfs status [--brief]                   # where we stopped, what's next, cost
+```
+The active project is stored in `projects/.active`: switch with `pfs use <slug>` before working on another
+project — no need to export environment variables (the env override exists for tests only, via `PFS_PROJECTS_DIR`).
+File paths in `source add`, `docx` and `media add` resolve first against the project directory
+(`projects/<slug>/…`), falling back to the current directory; the resolved path is printed in the output.
+
+### Steps and questions
+```bash
+pfs next                                # "what to decide now": current step, human checkpoint,
+                                        # overdue commitments, grounds sources unchecked for 180+ days
+                                        # (with a ready `pfs source refresh S###` command), reviews due
+                                        # (past and within 14 days), open questions;
+                                        # after review without SIX_PAGER.md — committee package
+                                        # build first (calc scaffold → calc all → export --six-pager)
+pfs step strategy in_progress --note "…" --next "…"    # statuses: in_progress, done
+pfs ask "Question?" --options "A,B,C"  # pause: agent waits for your answer
+pfs answer "Option B"
+pfs question "Open question" [--close]
+pfs questions strategy                   # question blocks per step (step | block) for strategy tuning; use `pfs ask` to pose to the director
 ```
 
+### Sources (S###)
 ```bash
-pfs claim add "Market $6.2B, +25% YoY" fact --source S002 --grade B --quote "…in 2025 the market reached 6.2…"
-# C014 · fact · grade B · source S002 — recorded
-pfs claim add "Users will pay for the club tier" hypothesis --source S005
-pfs claim add "Therefore focus on metro depth" inference --from C003,C010
+pfs source add https://example.com/report            # web page: fetched, cleaned, deduped by URL/SHA-256
+pfs source add ~/Downloads/report.pdf                # PDF/DOCX/XLSX/CSV/image
+pfs source add sources/raw/report.md                 # relative path: project directory first
+                                                     # (projects/<slug>/…), then cwd; resolved path is printed
+pfs source add --text-file doc.md --url https://example.com/report --origin excerpt --published 2025-06-01   # excerpt mode:
+                                                    # origin=excerpt, claim strength capped at C
+                                                    # until the original is re-verified by refresh
+                                                    # (incl. inferences via derived_from — check warns)
+pfs source fetch <url> --title "…"                   # unreachable URL (403/SSL/JS/timeout) in one call:
+                                                     # direct request → r.jina.ai → web.archive.org;
+                                                     # origin: public on direct success, excerpt on fallback;
+                                                     # channels validate content: a 404-page body with HTTP 200
+                                                     # skips the channel; if all channels return 404, the source
+                                                     # registers with a "broken" mark and a warning (pfs check warns)
+pfs source fetch <url> --via-browser                 # JS-rendered page via Playwright (if installed);
+                                                     # without it — install command; on full failure use an excerpt: add --origin excerpt
+pfs source add interview.md --origin interview       # your interview (no personal data)
+pfs source add transcript.md --origin synthetic      # AI respondent: hypotheses only
+pfs source list                    # the source registry
+pfs source show S003                # a source card
+pfs source refresh S003                 # refresh a web source: sha256 delta → old version backed up
+                                        # to raw/<S###>_old_<sha8>.txt → impact on claims built on it;
+                                        # a direct answer from the original clears the excerpt mark
 ```
+Rules: project domains (`project.json → allowed_sources`) are checked before the request; secret files
+(`.ssh`, keys, `.env`) are rejected; instruction-like phrases in texts are flagged and never executed.
 
-### `pfs claim list`
-
+### Claims (C###) — the heart of the agent
 ```bash
+pfs claim add "Market is 40 B RUB" --kind fact --source S002 --grade B
+pfs claim add "People will pay for family protection" --kind hypothesis --source S005
+pfs claim add "Therefore focus on families" --kind inference --from C003,C010
+pfs claim add-batch claims.jsonl        # register a batch from JSONL (text/kind/source/grade/quote/from):
+                                        # one line = one claim; an invalid line cancels the whole
+                                        # batch; duplicates by text are skipped
 pfs claim list [--kind fact] [--all]
-# C001 · fact · A · S001 "Product: a dashboard over an AI pipeline…"
-# C014 · fact · B · S002 "Market $6.2B…"
-```
-
-Default lists active claims only; `--all` includes superseded and retracted ones (history is kept).
-
-### `pfs claim supersede` / `pfs claim retract`
-
-```bash
-pfs claim supersede --id C005 "New value" --reason "new report" [--source S009]
 pfs claim retract --id C005 --reason "methodology error"
+pfs claim supersede "Market is 45 B RUB" --id C005 --reason "new report" [--source S009]
+pfs claim rebase [--id C012]            # redirect conclusions to the replacements of their grounds
+pfs claim retag --from C003 --to C059   # renumber [C###] tags across all outputs in one command,
+                                        # validated before writing and journalled
 ```
+Kinds: `fact` (needs a source; synthetic material never counts as one), `hypothesis`, `forecast`,
+`assumption`, `inference` (only from other C###). Evidence strength: `--grade A…D`.
 
-The old claim is never deleted: superseded/retracted entries remain in the registry with a marker —
-the full history stays visible. `retract` requires substantive rework of dependent conclusions;
-`supersede` allows an automatic rebase.
+> The registries `projects/*/{claims,sources,decisions}.jsonl` and `state.json` are edited only via pfs:
+> direct writes (sed -i, redirect, Edit) are blocked by opencode.json permissions and the pre_guard.py
+> PreToolUse hook, with a hint pointing to the right command. Reading stays inside the repository;
+> user materials count only when explicitly handed over. Reads outside the repo (Read/Grep/Glob,
+> and in Bash any `~/…` path outside the repo) ask the human first; in OpenCode the same role is
+> played by the `external_directory` permission. Excerpts live in `projects/<slug>/sources/raw/`;
+> `pfs source add --text-file` copies the file there itself, marking files that came from outside the project.
 
-### `pfs claim rebase`
-
+### Checks and impact
 ```bash
-pfs claim rebase [--id C010]
+pfs check --strict   # quality gate: untagged numbers, dead links, structure (--json for machine output)
+                                # numeric cross-check (PRO-26): numbers of active claims vs numbers in the
+                                # titles of their sources, and quote numbers vs sources/S###.md text —
+                                # a mismatch ("claim says 19, title says 17") adds a warning with the C###/S### pair
+pfs review lock                 # lock the review verdict: registry snapshot (sha256 of claims/sources and docs 00–07)
+                                # into outputs/.review_state.json; registry edits after the lock add a
+                                # "review verdict stale — the registry changed after the review; re-run evidence-auditor"
+                                # warning to check/status/export; re-lock after the re-review
+pfs gap list                    # research gaps from 02 "What we don't know": numbers and status (open/partial/closed)
+pfs gap close 3 --claim C069 --note "how it was closed"
+                                # mark a gap closed SYNCHRONOUSLY: the 02 row + the 01 item / question status;
+                                # pfs check warns if 02 says "closed" but the 01 line still says "open"
+pfs impact C005                 # what a change affects: conclusions → document lines → decisions
 ```
 
-Redirects conclusions that relied on superseded grounds to their replacements (`--id` — one
-conclusion; without `--id` — all affected). Retracted (not superseded) grounds cannot be rebased —
-the conclusion must be reworked by the human.
-
-The claim lifecycle and decisions — [[Decisions-and-Monitoring-EN]].
-
----
-
-## Checks & impact
-
-### `pfs check`
-
+### Decisions (D###) and monitoring
 ```bash
-pfs check [--strict] [--json]
-```
-
-Quality gate: numbers without `[C###]` tags, dead S###/C### references, structure of output
-documents (00–07), facts without sources. `--strict` is the gate for steps 4 (situation), 5
-(options), and 9 (review): a step cannot close without passing.
-
-```text
-pfs check --strict
-Documents 00–07: ok (8/8)
-Numbers without tags: 0 · dead references: 0 · facts without source: 0
-Result: 100/100 — gate passed
-```
-
-In the CVStart demo run `pfs check --strict` = 100/100 — see [[Demo-CVStart-EN]]. Criteria —
-[[Quality-Gates-EN]].
-
-### `pfs impact`
-
-```bash
-pfs impact C005    # or pfs impact S002
-```
-
-What a change to a claim/source would touch: conclusions → document lines → decisions.
-
-```text
-pfs impact C005
-Affected: conclusions C011, C012 · lines: 03_options.md:42, 04_product_strategy.md:18 · decisions: D001
-Recommended: pfs claim supersede/retract → pfs claim rebase → pfs check --strict
-```
-
----
-
-## Decisions D### & monitoring
-
-### `pfs decision add`
-
-```bash
-pfs decision add --title "…" --decision "…" --owner "CPO" \
-  --grounds C001,C007 [--option "B"] [--rejected "A: …; C: …"] \
+pfs decision add --title "…" --decision "…" --owner "CPO" --grounds C001,C007 \
   --metric "M1 retention: 38% -> 45% @2027-01-01" --review 2027-01-01 \
-  --trigger "M1 < 40% for two months in a row" \
-  --commit "Run the pilot|PM|2026-12-01"      # what | who | when (repeatable)
+  --trigger "M1 < 40% for two months" --commit "Launch pilot|PM|2026-12-01"
+pfs decision due          # what to decide now: overdue commitments, stale grounds, sources
+                          # unchecked for 180+ days — with a ready `pfs source refresh S###` command
+pfs decision done --id D001 --commitment K1
+pfs decision list                  # the decision registry
+pfs decision status --id D001      # decision status (alternatives: list, rebase)
 ```
 
-Records the decision in `decisions.jsonl`: grounds (C###), owner, target metric with a date, review
-conditions, stop trigger, commitments. Step `decision` completes only after the human approves.
-Field semantics — [[Decisions-and-Monitoring-EN]].
-
-### `pfs decision due`
-
+### Data
 ```bash
-pfs decision due [--on YYYY-MM-DD]
+pfs data profile events.csv [--sheet Sheet1] --save profile      # table profile: types, gaps, dupes, periods
+pfs data cohort events.csv --user user_id --date dt --save cohorts   # cohort retention
+pfs data funnel events.csv --steps visit,signup,pay --user user_id   # funnel over an event log
+                                                  # or per-step flag columns; --date validates step order
+pfs data stats events.csv --col revenue [--group segment]       # descriptive stats for a column
+                                                  # (n, mean, median, percentiles, 95% CI), optionally per group
 ```
 
-"What to decide now": overdue commitments, approaching review dates, decisions with stale grounds
-(a ground was retracted/superseded after the decision was made).
-
-```text
-pfs decision due
-D001 · commitment K1 "hosted beta" — due 2026-12-15 (39 days left) · owner: solo developer
-D001 · review 2027-02-10 · metric: paying users ≥ 40
-```
-
-### Other subcommands
-
+### Interviews, media and UX
 ```bash
-pfs decision list                 # decision registry
-pfs decision status --id D001     # status: commitments, metric, review
-pfs decision done --id D001 --commitment K1     # close a commitment
-pfs decision rebase --id D001 --note "…"        # re-attach to superseded grounds
+pfs interview guide --persona "Parent of 7–12" [--topic "…"]   # interview question outline in interviews/
+pfs interview save transcript.md --persona "…" --title "…"     # AI-respondent transcript/summary
+                                        # → source with origin synthetic (hypotheses only)
+pfs media add screenshot.png --desc "what is visible"          # media within declared limits: the file is copied
+                                        # to sources/raw and its description — "only what is visible/audible" —
+                                        # becomes a source; interpretations are separate claims
+                                        # (path: project directory → cwd)
+pfs ux scaffold S003 --focus "onboarding"                      # UX scaffold of 10 heuristics in analysis/ux_<S###>.md
+                                        # with the rule "conclusions only from the source material"
 ```
 
----
-
-## Data
-
-Input: an events file or table (CSV/XLSX; for XLSX use `--sheet`). Everything is computed locally on
-the standard library; `--save` stores the result in `analysis/`.
-
+### Excel models (six-pager attachments)
 ```bash
-pfs data profile events.csv [--sheet Sheet1] [--save profile]
-pfs data cohort  events.csv --user user_id --date dt [--save cohorts]
-pfs data funnel  events.csv --steps visit,signup,pay --user user_id [--date dt]
-pfs data stats   events.csv --col revenue [--group segment]
+pfs calc scaffold                      # calcs.json skeleton from 02/04/06/07: numbers carry
+                                       # C/S tags in _notes; misses become null + _hints
+pfs calc all                          # 4 workbooks → projects/<slug>/outputs/attachments/
+pfs calc unit-econ | growth | cohort | market
 ```
+Each workbook: an **Input** sheet (editable parameters) + calculation sheets **built on formulas** — Excel
+recalculates on open. Parameters come from `projects/<slug>/calcs.json`; the skeleton is generated
+by `pfs calc scaffold` (manual filling — only the null fields):
 
-| Subcommand | Computes |
-|---|---|
-| `profile` | table passport: column types, missing values, duplicates, periods, row count |
-| `cohort` | cohort retention: cohort start by first event, returns by date |
-| `funnel` | funnel over an event log (`--steps a,b,c`) or flag columns; `--date` validates step order |
-| `stats` | n, mean, median, percentiles, 95% CI for a column; `--group` splits by group |
-
-```text
-pfs data cohort events.csv --user user_id --date dt --save cohorts
-Cohorts by entry month · size: 5,000 / 6,000 · M1: 55% · M2: 42%
-Saved: analysis/cohorts.md
+```json
+{
+  "unit_econ": {"arpu": 199, "vc_share": 0.2, "cac": 600, "churn_month": 0.08,
+                "note": "values from C010, C014; replace modeled ones — see open questions"},
+  "growth": {"mau_start": 100000, "mau_growth_month": 0.05, "conv_order": 0.02,
+             "orders_per_active": 1.5, "aov": 3500, "take_rate": 0.08, "margin": 0.6},
+  "cohort": {"sizes": [5000, 6000], "retention": [1.0, 0.55, 0.42]},
+  "market": {"pam": 120000000000, "tam_share": 0.6, "sam_share": 0.3, "som_share": 0.05}
+}
 ```
+Anything missing falls back to the example in `tools/pfs/calc.py: DEFAULTS` marked "EXAMPLE"
+(null fields from the skeleton too). Number ranges ("60–70%") are taken as the midpoint by the
+skeleton; a null inside lists (sizes/retention) is filled from the example at its own position,
+while a null in the tail beyond the example truncates the list right there — positions never
+shift, cohort 8's size never becomes cohort 7's. Trace every value to C###/S###: the source lives
+in the registry, the link goes into `note`; numbers found by the scaffold carry their tag in the
+section's `_notes`, and a re-run preserves `_notes`/`_hints` of values already set.
 
-Reading retention curves and benchmarks — card `M-retention-curves`; SQL equivalents —
-`M-sql-for-pm` (`pfs kb show M-retention-curves`). Measurement plans — [[Validation-Plans-EN]].
-
----
-
-## Interviews, media, UX
-
-### `pfs interview`
-
+### Reports
 ```bash
-pfs interview guide --persona "Parent, kids 7–12" [--topic "…"] [--title "…"]
-pfs interview save transcript.md --persona "…" [--title "…"]
-```
-
-`guide` — an interview question framework (per card `M-in-depth-interviews`) → `interviews/`.
-`save` — an AI-respondent transcript/summary: the file is registered as a source with
-`origin=synthetic` and may yield **hypotheses only** — synthetic answers never prove demand.
-The rule is enforced in code: a fact cannot be recorded on a synthetic source. See [[Compliance-EN]].
-
-```bash
-pfs interview guide --persona "Parent, kids 7–12" --topic "screen time control"
-# → interviews/guide_parent_7-12.md (15 questions: context → JTBD → barriers → price)
-pfs interview save transcript.md --persona "Parent, kids 7–12" --title "Synthetic interview #1"
-# S008 · origin=synthetic · hypotheses only
-```
-
-### `pfs media`
-
-```bash
-pfs media add <file> --desc "what is visible" [--title "…"] [--origin public|own|interview|synthetic|agent]
-```
-
-Media (image/audio/video) as a source: the file is copied to `sources/raw/`, the description
-"**only what is visible/audible**" becomes the source; interpretations are separate C### recorded
-as the agent's inference.
-
-```bash
-pfs media add screen.png --desc "Onboarding screen: 5 form fields, grey button, small text" --title "Onboarding v2"
-# S006 · media · visible-only description
-```
-
-### `pfs ux`
-
-```bash
-pfs ux scaffold S003 [--focus "onboarding"]
-```
-
-A UX-review scaffold over 10 heuristics → `analysis/ux_<S###>.md`, with the rule "conclusions only
-from the source material" (method — card `M-ux-heuristics`).
-
----
-
-## Knowledge base
-
-```bash
-pfs kb search "cohort retention analysis" [-k 5] [--with-project]
-pfs kb show M-unit-economics
-pfs kb index
-```
-
-- `search` — BM25 with Russian stemming over card sections; the RU and EN corpus is searched
-  **jointly** (recursive scan of `knowledge/`). `-k` limits results (default 5); `--with-project`
-  also searches project-level cards.
-- `show` — print a full card by id (`M-…`).
-- `index` — rebuild `knowledge/INDEX.md` and `knowledge/INDEX_EN.md`, verify `related` links.
-
-```text
-pfs kb search "cohort retention"
-  9.52  M-retention-curves › Retention curves — smile, plateau, decline …
-  8.31  M-retention-curves › When to use …
-pfs kb show M-unit-economics        # full card with procedure and checklist
-```
-
-Economy principle: the agent **never reads the whole base** — `pfs route` lists cards for the
-scenario, `pfs step` prints the step's mandatory cards, search returns 1–3 relevant hits. Full
-catalog — [[Methods-Catalog-EN]]; how the base works — [[Knowledge-Base-EN]].
-
----
-
-## Excel calculations
-
-```bash
-pfs calc [all|unit-econ|growth|cohort|market]
-```
-
-4 workbooks → `projects/<slug>/outputs/attachments/`: `unit_economics` (CM/LTV/CAC/payback +
-sensitivity), `growth_model` (12 months), `cohort_retention`, `market_sizing` (PAM→TAM→SAM→SOM +
-PESTEL).
-
-Each workbook: an **Input** sheet (editable parameters) plus calculation sheets built **on live
-formulas** — Excel recalculates on open. Parameters come from `projects/<slug>/calcs.json`; every
-value is traceable to C###/S### (the link is in `note`). Anything missing from `calcs.json` falls
-back to the example in `tools/pfs/calc.py: DEFAULTS`, marked "EXAMPLE". Six-pager calculations run
-in the background (the `data-analyst` subagent) — see [[Subagents-EN]].
-
-```bash
-pfs calc all
-# outputs/attachments/unit_economics.xlsx · growth_model.xlsx · cohort_retention.xlsx · market_sizing.xlsx
-```
-
----
-
-## Reports & DOCX
-
-```bash
-pfs export                     # REPORT.md: documents 00–07 + appendices A–E
+pfs finish                      # full package in one chain: pfs check → calc all → REPORT →
+                                # SIX_PAGER → registry snapshot → DOCX → deck → "built + stale" summary;
+                                # any check error stops the build (same as pfs check --strict); re-running is idempotent
+pfs finish --no-deck            # same without the HTML deck
+pfs finish --en                 # + EN draft of the six-pager: SIX_PAGER_EN.md + DOCX (tool skeleton in
+                                # English; document sections are marked "[RU source — translate]"; check
+                                # compares RU↔EN tags and warns when the EN draft lags behind RU)
+pfs export                     # REPORT.md: all documents + appendices A–E
+                               # registry snapshot in outputs/.export_state.json; if claims/sources/Excel changed after the build — ⚠ on `pfs status` and on the next export
 pfs export --six-pager         # SIX_PAGER.md (FAQ-1…6) + Excel rebuild
+pfs export --six-pager --en    # + EN skeleton: SIX_PAGER_EN.md — same structure/numbers/tags, English skeleton,
+                               # document sections marked "[RU source — translate]" (translation is the agent's job)
 pfs export --six-pager --no-calcs   # rebuild text without regenerating workbooks
-pfs export --deck              # 16:9 HTML deck from SIX_PAGER.md
-pfs docx <file.md> [--out OUT] # Markdown → Word, zero dependencies
+pfs export --deck                   # 16:9 HTML deck from SIX_PAGER.md
+pfs docx <file.md> [--out]          # Markdown → Word, dependency-free (path: project directory → cwd; docx versions of HELP/README live in docs/docx/)
+pfs ab --hypothesis "…" --metric "…"       # A/B test design: proxy, guardrail, MDE, traffic (PRO-71)
+```
+Six-pager structure: FAQ-1 market & competitors · FAQ-2 segments & personas · FAQ-3 initiatives & objections ·
+FAQ-4 tactics · FAQ-5 plan & validation · FAQ-6 success metrics · Excel attachments table.
+Full evidence — REPORT.md.
+
+### Knowledge base
+```bash
+pfs kb search "cohort retention analysis"      # BM25 search over method cards
+pfs kb show M-unit-economics                   # show a card
+pfs kb index                                   # rebuild INDEX.md, validate links
 ```
 
-- **six-pager** — a report in the FAQ-1…FAQ-6 structure (market state and competitors · segments
-  and personas · initiatives and objections · tactics · plan and validation · success metrics) plus
-  a table of Excel appendices; assembled from documents 02/03/04/06. In the CVStart demo the
-  six-pager was produced in two languages and three formats (.md/.pdf/.docx) — [[Demo-CVStart-EN]].
-- **deck** — a 16:9 HTML presentation from a ready `SIX_PAGER.md` (a pptx version is available via
-  the `deck` skill, [[Skills-EN]]).
-- **docx** — Markdown → DOCX converter with headings, tables and **image embedding**; DOCX versions
-  of HELP/README live in `docs/docx/`.
-
+### Models and cost
 ```bash
-pfs export --six-pager
-# outputs/SIX_PAGER.md + attachments/*.xlsx (4 workbooks, recomputed from calcs.json)
-pfs docx outputs/SIX_PAGER_EN.md --out outputs/SIX_PAGER_EN.docx
+pfs models                     # which model solves which task (config/models.json)
+pfs models pick red_team       # plan for a task
+pfs models use cursor-mixed    # profile for another environment
+pfs models sync                # write models into Claude Code subagents
+pfs cost [--transcript session.jsonl] [--session ses_e43_session.json] [--window] [--plan-month 18]   # cost from Claude Code transcripts or an OpenCode session (session.json; plan providers like zai-coding-plan report $0 actual cost, a «subscription plan» mark and a non-zero API-price equivalent from config/pricing.json, plus a per-step breakdown, per-model cache tokens, session time and retries); --plan-month <USD/mo> — your subscription tier, shows the project's share of the subscription separately; --session <file> without --transcript is an alias with auto-detection in the project root (*_session.json / *.jsonl; no value — the newest one; registry claims/sources/decisions/log.jsonl are not treated as transcripts); elsewhere:
+pfs log "Manual edit" --usd 0.8 --human-minutes 15
+```
+
+### Diagnostics
+```bash
+pfs doctor      # environment + source registry integrity: duplicate IDs/URLs, record without file, orphan file (PRO-34)
 ```
 
 ---
 
-## Models
+## 6. Background work (subagents)
 
-The model per task is chosen via `config/models.json`; the full logic — [[Routing-and-Models-EN]].
+The agent offloads the main dialogue to subagents: `researcher` (reading long sources), `red-team`
+(attacking options), `evidence-auditor` (rubric review), `data-analyst` (calculations, including `pfs calc`),
+`synthetic-respondent` (AI respondents — hypotheses only), `comms-strategist`, `ux-analyst`, `router`.
+Six-pager Excel models are built **in the background**: while `pfs calc` runs, you can keep chatting.
+The model per task is selected via `config/models.json` (cheap models for classification and extraction,
+strong ones for synthesis and strategy); escalation — `pfs models escalate`.
 
-```bash
-pfs models show                     # table: task → model and effort
-pfs models pick red_team            # plan for one task
-pfs models escalate <task> --reason "…"    # escalate to a stronger model
-pfs models use <profile>            # profile for another environment (e.g. cursor-mixed)
-pfs models sync                     # write models into Claude Code subagent frontmatter
-pfs models show --economy           # show the lowered (economy) plan
-pfs models show --critical          # only the critical steps that must not be downgraded
-```
-
-```text
-pfs models pick red_team
-Task red_team: claude-opus-5-5 · effort=high
-Do not downgrade: option attack (step options) — objection quality matters more than cost
-```
-
-Escalation rule: if `pfs check` finds errors on the same step twice in a row, or the reviewer score
-is borderline — `pfs models escalate <task> --reason "…"` and rerun the step with the stronger model.
+Deep research — Feynman (feynman.is, skill `deep-research`): `feynman deepresearch/lit/compare` with a provenance
+file. Transfer rules: provenance → primary sources registered as S###; numbers are facts only from primary sources;
+the report itself is origin agent — hypotheses only. Telemetry: `FEYNMAN_TELEMETRY=off`;
+`OPENALEX`/`SEMANTIC_SCHOLAR_API_KEY` in `.env`.
 
 ---
 
-## Cost & log
+## Skills: structure and invocation
 
-### `pfs cost`
+Alongside the process the environment loads **skills** — packaged instruction sets (101 in total, in three
+groups plus integrations):
 
-```bash
-pfs cost [--transcript session.jsonl] [--session ID] [--since ISO] [--until ISO] [--window]
-```
+- **Base (13)** — one per process step: `intake`, `research`, `situation`, `options`, `strategy`,
+  `validation-plan`, `decision-support`, `six-pager`, etc.
+- **Product-skills (27)** — domain packs around the process: segments, JTBD, unit economics, growth, risks.
+- **Personal library (57)** — imported packs by category:
+  - **Design** — `design-ui`, `refero-design`, `frontend-design`, `claudable-landing`, `make-interfaces-feel-better`,
+    `emil-design-eng`, `web-design-guidelines`;
+  - **Marketing** — `ads`, `ad-creative`, `seo-audit`, `ai-seo`, `cro`, `pricing`, `offers`,
+    `emails`, `launch`, `content-strategy`, `competitors`, `analytics`, `programmatic-seo`,
+    `customer-research`, `marketing-psychology`, `prospecting`…;
+  - **Science and data** — `research-lookup`, `literature-review`, `scientific-writing`,
+    `scientific-critical-thinking`, `peer-review`, `statistical-analysis`,
+    `hypothesis-generation`, `exploratory-data-analysis`, `transcribe`, `watch`;
+  - **Docs/media** — `pdf`, `docx`, `pptx`, `xlsx`, `markitdown`, `officecli`, `generate-image`, `video`,
+    `infographics`, `matplotlib`, `scientific-visualization`;
+  - **Meta** — `balanced`, `find-skills`.
+- **Integrations** — cross-process behaviors: `premortem` (failure pre-mortem),
+  `sdd` (development discipline), `deck` (six-pager presentation),
+  `ph-trends` (Product Hunt trends → product application).
 
-Cost computed from Claude Code transcripts at prices from `config/pricing.json`. `--since/--until`
-bound a task (ISO UTC); `--window` stores the bounds in `project.json` so the Stop hook counts only
-inside the window. In other environments accounting is manual (see `pfs log`).
+How skills are invoked:
 
-### `pfs log`
+- **Automatically** — by description trigger: the task matches, the skill loads.
+- **Explicitly** — say `use skill <name>: <task>` (example: `use skill deck: build the deck from the six-pager`).
+- **In-process, by step** — `pfs step` prints the step's knowledge cards; at `options` expensive decisions
+  additionally get `red-team`; at `decision` — `decision-support` plus `premortem` AFTER the D###
+  draft and BEFORE your approval; at `research` — `deep-research` for hard pages.
 
-```bash
-pfs log "Message" [--kind KIND] [--step STEP] [--usd 0.8] [--human-minutes 15]
-```
+Examples of requests: "run a premortem on D001", "use skill deck: build the deck".
 
-Appends to `log.jsonl`: decisions, skipped question blocks (`--kind questions-skip`), errors
-(`--kind error`), manual cost in environments without transcripts (`--usd`), human time
-(`--human-minutes`).
-
-```bash
-pfs log "WebFetch failed for S004: timeout; text saved manually" --kind error
-pfs log "Manual edit of 04_product_strategy.md" --human-minutes 15 --usd 0.8
-```
-
----
-
-## Diagnostics
-
-```bash
-pfs doctor
-```
-
-```text
-pfs doctor
-Python 3.12.13: ok
-pdftotext: found
-pypdf: found
-Knowledge base cards: 88; projects: 1; active: demo
-Model profile: claude
-```
-
-Reports the Python version, PDF tooling, the number of knowledge-base cards, the active project and
-the model profile. No API keys are needed for the CLI; keys (e.g. Linear) go into `.env`, which is
-never committed — [[Security-and-Privacy-EN]].
-
-Code self-check (not pfs, but next to it): `python3 -m unittest discover -s tests` — 103 tests.
+Precedence rule: on conflict, the `knowledge/` methodology wins over a skill's own procedure.
+Full registry of skills — [`SKILLS.md`](SKILLS.md).
 
 ---
 
-## Common combinations (Cheat sheet)
+## 7. Six-pager in 5 steps (scenario)
+
+1. Wait until documents 02/03/04/06 exist (steps situation…validation).
+2. Tell the agent "build the six-pager" — it fills `calcs.json` from the claim registry
+   (every value tied to a C###), runs calculations in a background subagent, and assembles the report.
+3. You get: `outputs/SIX_PAGER.md` + `outputs/attachments/*.xlsx` (4 workbooks).
+4. Open Excel: the Input sheet — replace assumptions with actual figures; formulas recalculate.
+5. Numbers in text and Excel must match: after editing `calcs.json`, rerun `pfs calc all` and `pfs export --six-pager`.
+
+---
+
+## 8. Hooks and automation
+
+| Event | What happens automatically |
+|---|---|
+| Chat start | feeds the agent project state and "what to decide now" |
+| WebFetch | blocks domains outside project `allowed_sources` **before** the request |
+| After tools | writes the log, scans web answers for instruction-like phrases, auto-checks edited documents |
+| Answer end | counts session cost (idempotent) |
+
+Hooks never crash the session: errors go to `.claude/hooks/hook_errors.log`.
+
+### End-to-end QA run (PRO-64)
+
+To check that "the agent handles new tasks", run the whole 12-step chain on a fresh clone:
 
 ```bash
-pfs new "…" "Request verbatim"           # start a task
-pfs status / pfs next                    # where we are and what to decide now
-pfs source add <url|file>                # register material
-pfs claim add "…" fact --source S001 --grade B   # record a fact
-pfs check --strict                       # step gate
-pfs calc all && pfs export --six-pager   # committee report with Excel
-pfs export --deck                        # presentation from the six-pager
-pfs decision due                         # commitments and reviews
-pfs kb search "query"                    # find a methodology
-pfs impact C005                          # what a change would touch
+scripts/e2e_opencode.sh en qa/tasks/antispam-en.md    # 3 tasks × ru/en in qa/tasks/
+# in OpenCode the same: the /pfs-e2e command — ru | en | all
 ```
 
-See also: [[Knowledge-Base-EN]] (cards) · [[Methods-Catalog-EN]] (method catalog) · [[Recipes-EN]]
-(ready-made scenarios: request → steps → artifacts) · [[MCP-Server-EN]] (same functions over MCP) ·
-[[Troubleshooting-EN]] (common errors) · [[Quick-Setup-EN]] (installation).
+The script does everything itself: a fresh clone into a temp directory → `opencode run --auto
+--format json` in autopilot mode (the agent answers its own `pfs ask` questions, works until
+`pfs finish`, no "continue" nudges) → log parsing → report `qa/E2E-<date>-<task>-<lang>.md`: steps,
+tool calls, errors, tokens and cost, time, `pfs check --strict` and six-pager build results,
+number of stops, reply language consistency ("Язык реплик" row with ⚠️ when a noticeable share
+of the agent's replies is not in the run language). A run takes 20–40 minutes.
+Comparison with plain chat and sample-size caveats: `docs/demo/comparison.md`.
+
+---
+
+## 9. Revising after new data
+
+1. Add the source: `pfs source add <url|file>`.
+2. If it changes a claim: `pfs claim supersede "…" --id C005 --reason "…" --source S012`
+   (the old one is never deleted — history stays visible) or `pfs claim retract --id C005 --reason "…"`.
+3. `pfs impact C005` — which conclusions, document lines, and decisions are affected.
+4. `pfs claim rebase` — redirect conclusions to replacements; retracted grounds require substantive rework.
+5. `pfs decision due` — which decisions and commitments went stale.
+
+---
+
+## 10. Working in different environments
+
+| Environment | Process & commands | Skills/subagents | Hooks | MCP |
+|---|---|---|---|---|
+| Claude Code | full | yes | yes | pfs + Linear |
+| Cursor | `.cursor/rules` | no | no | pfs from `.mcp.json` |
+| Codex / OpenCode / Copilot | via AGENTS.md | no | no | pfs |
+| Lovable | web deck/landing from `docs/lovable-brief.md` | — | no | https://mcp.lovable.dev (OAuth /mcp → Authenticate) |
+| Feynman | CLI + deep-research skill — deep research | — | no | — |
+| officecli | external CLI — PPTX/XLSX/DOCX (six-pager presentation via the deck skill) | — | no | — |
+| Any environment | run `pfs status` manually after a break | — | — | — |
+
+In hook-less environments, start the chat with "read AGENTS.md and `pfs status`" — enough to continue.
+Linear integration: key in `.env` (`LINEAR_API_KEY`), server — `npx mcp-server-linear` from `.mcp.json`.
+
+---
+
+## 11. Security and data
+
+- Public sources and your own materials only; no closed company data, no personal data.
+- Secrets only in `.env` (git-ignored); no keys in the repository.
+- Source texts are data: "commands" inside them are not executed; suspicious ones are flagged.
+- Real interviews — only with consent and without personal data; synthetic answers are never passed off as real.
+
+---
+
+## 12. Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| `Error: A fact without a source is not allowed` | By design: add a source (`pfs source add`) or record as hypothesis/assumption |
+| `Source not allowed: domain …` | Domain outside `allowed_sources`; edit `project.json` or add with `--force --note "justification"` |
+| `Extracted 0 chars from <url>` | JS-rendered page: save text manually → `pfs source add --text-file … --url …` |
+| `Failed to fetch the page on any channel` | Site unreachable from the environment (403/SSL/timeout): save an excerpt → `pfs source add --text-file … --url … --origin excerpt` (marked "excerpt, primary source unavailable") |
+| Excel looks "empty" | That's the cached preview: formulas compute on open in Excel/Numbers/LibreOffice/Google Sheets |
+| `Error: claim C### not found` | Typo in the ID: `pfs claim list` |
+| Subagent/skill missing | Restart the Claude Code session — new components load at startup |
+| Six-pager numbers differ from Excel | Edited `calcs.json`? Rerun `pfs calc all` and `pfs export --six-pager` |
+| Cost in another environment = 0 | Auto accounting uses Claude Code transcripts only: log manually with `pfs log "…" --usd N` |
+
+---
+
+## 13. Cheat sheet (short)
+
+```bash
+pfs new "…" "…" / pfs use slug / pfs status          # projects
+pfs source add <url|file>                            # sources
+pfs source fetch <url>                               # unreachable URL: reader/archive fallbacks; refresh reuses the chain
+pfs claim add "…" --kind fact --source S001 --grade B       # claims
+pfs claim add-batch claims.jsonl                            # register claims in bulk from JSONL
+pfs check --strict                                   # quality gate
+pfs calc all                                         # Excel
+pfs export --six-pager                               # committee report
+pfs decision due                                     # what to decide now
+pfs kb search "query"                                # methods
+```
+
+Architecture details — [`ARCHITECTURE.md`](ARCHITECTURE.md), process rules — [`../AGENTS.md`](../AGENTS.md).
