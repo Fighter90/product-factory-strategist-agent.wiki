@@ -1,4 +1,16 @@
 # Стратег Фабрики продуктов — Wiki
+
+## 🎬 Demo videos (RU 4:20 · EN 4:14)
+
+Demo project 'Connection for loved ones' (customer brief): full 12-step run — 26 claims, red team 20 hits, decision D001.
+
+| RU (4:20) | EN (4:14) |
+|---|---|
+| [![RU](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/assets/video-ru-poster.png)](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/video/svyaz-overview-RU.mp4) | [![EN](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/assets/video-en-poster.png)](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/video/svyaz-overview-EN.mp4) |
+
+Details: [Demo-Videos](Demo-Videos) · Screenshots and architecture: [Architecture](Architecture)
+
+
 > 🇬🇧 English: [[Home-EN]]
 
 

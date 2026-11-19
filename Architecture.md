@@ -1,4 +1,7 @@
 # Architecture — архитектура агента (Архитектура)
+
+![Architecture: 12 steps + knowledge layers](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/assets/architecture.png)
+
 > 🇬🇧 English: [[Architecture-EN]]
 
 
