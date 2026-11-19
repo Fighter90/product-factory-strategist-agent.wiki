@@ -76,7 +76,7 @@ cat .claude/hooks/hook_errors.log  # hook errors (hooks never crash a session �
 |---|---|---|
 | Subagent/skill not showing | components load at session start | restart the Claude Code session |
 | `ModuleNotFoundError: tools` | you are not in the repo root | `cd` into the clone |
-| Tests fail in bulk | wrong Python or broken clone | `python3 --version` (need 3.9+); re-clone; 103 tests should be green |
+| Tests fail in bulk | wrong Python or broken clone | `python3 --version` (need 3.9+); re-clone; 949 tests should be green |
 | The model ignores the process | AGENTS.md wasn't read in the environment | start the chat with “read AGENTS.md and run `pfs status`”; models per task — `pfs models` |
 | A skill conflicts with the methodology | `knowledge/` has priority | by design: methodology outranks skill procedure |
 
@@ -145,7 +145,7 @@ grep -c "C0" projects/*/claims.jsonl                # claim registry size
 3. `pfs next` — overdue commitments? open questions?
 4. `pfs check --strict` — which document defects?
 5. `.claude/hooks/hook_errors.log` — fresh entries?
-6. `python3 -m unittest discover -s tests` — 103 tests green?
+6. `python3 -m unittest discover -s tests` — 949 tests green?
 
 If all six are fine and the problem persists — reproduce it on a test project (`pfs new "Test" "…"`)
 and open an issue.

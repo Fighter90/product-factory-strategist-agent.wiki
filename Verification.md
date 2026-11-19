@@ -9,14 +9,14 @@
 git clone https://github.com/Fighter90/product-factory-strategist
 cd product-factory-strategist
 
-# 1. Инструменты: 103 теста, Python stdlib, без pip install
+# 1. Инструменты: 949 тестов, Python stdlib, без pip install
 python3 -m unittest discover -s tests
-# Ожидание: "OK" (103 теста). Каждый тест закрепляет правило инструмента:
+# Ожидание: "OK" (949 тестов). Каждый тест закрепляет правило инструмента:
 # факт без источника не записывается, синтетика ≠ факт, отзыв основания виден и т.д.
 
 # 2. Состояние окружения
 python3 -m tools.pfs doctor
-# Ожидание: версия Python, наличие pdftotext/pypdf (опционально), число карт базы знаний (88),
+# Ожидание: версия Python, наличие pdftotext/pypdf (опционально), число карт базы знаний (111),
 # список проектов (демо + ваши), активный проект и профиль моделей.
 
 # 3. Quality gate демо-проекта
@@ -63,7 +63,7 @@ open projects/демо/outputs/SIX_PAGER_RU.md    # six-pager (есть EN-ве�
 ls .claude/skills | wc -l          # 120
 ls .claude/agents | wc -l          # 8
 ls .claude/hooks | wc -l           # 5
-ls knowledge/methods | wc -l       # 88
+ls knowledge/methods | wc -l       # 111
 ls knowledge/methods_en | wc -l    # 16
 python3 -m tools.pfs --help        # 25+ подкоманд CLI
 ```

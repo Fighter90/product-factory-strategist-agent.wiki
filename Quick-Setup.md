@@ -16,7 +16,7 @@
 git clone https://github.com/Fighter90/product-factory-strategist.git
 cd product-factory-strategist
 python3 -m tools.pfs doctor                # Python, pdftotext/pypdf, число карт, активный проект
-python3 -m unittest discover -s tests      # 103 теста
+python3 -m unittest discover -s tests      # 949 тестов
 ```
 
 `doctor` показывает версию Python, наличие PDF-инструментов, число карт в базе знаний и активный проект.

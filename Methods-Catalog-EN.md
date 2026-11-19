@@ -2,13 +2,17 @@
 
 > 🇷🇺 Русская версия: [[Methods-Catalog]]
 
-> A catalog of all **88 methodology cards** in `knowledge/methods/` grouped by category (the `course`
+> ⚠️ **Snapshot of v1.0.0 (88 cards).** The base has grown to **111 cards** (strategy 37 · ux 21 ·
+> pm 16 · skills 13 · data 12 · ai 6 · product 4 · synthesis 2) + 111 EN mirrors — a fully bilingual
+> base. Current list: `knowledge/INDEX_EN.md` or `pfs kb index`; search: `pfs kb search "query"`.
+
+> A catalog of methodology cards in `knowledge/methods/` grouped by category (the `course`
 > field in frontmatter): id, title, and one line on "what it is for". Sources: `knowledge/INDEX.md`,
 > `INDEX_EN.md`, card frontmatter. Open a card: `pfs kb show <id>`; search by meaning:
 > `pfs kb search "query"`. How the base works — [[Knowledge-Base-EN]]; which cards on which task — [[Recipes-EN]].
 
 > Note: card titles below are translated for navigation; the canonical cards are in Russian and are
-> searched/linked by their `M-…` ids. 16 PM approaches also have full English summaries in
+> searched/linked by their `M-…` ids. All 111 cards also have English mirrors in
 > `knowledge/methods_en/`.
 
 ## Summary: category → card count

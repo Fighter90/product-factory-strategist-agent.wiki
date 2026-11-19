@@ -42,7 +42,7 @@ Example output:
 ```
 Python 3.12.x — OK
 pdftotext: found · pypdf: not installed (PDF sources: via pdftotext)
-Knowledge base: 88 cards (knowledge/methods) · EN mirrors: 16
+Knowledge base: 111 cards (knowledge/methods) · EN mirrors: 111
 Active project: none (pfs new / pfs use)
 ```
 
@@ -51,7 +51,7 @@ Active project: none (pfs new / pfs use)
 ## Step 4. Tests
 
 ```bash
-python3 -m unittest discover -s tests      # 103 tests
+python3 -m unittest discover -s tests      # 949 tests
 ```
 
 All tests should pass in seconds — they cover the CLI: source/claim registries, Excel workbook quality,
@@ -127,12 +127,12 @@ Full reference — [[CLI-Reference-EN]].
 |---|---|---|
 | `AGENTS.md` | rules and the 12-step process | maintainer, via PR |
 | `knowledge/methods/` | 88 knowledge cards (RU) | maintainer, via PR |
-| `knowledge/methods_en/` + `INDEX_EN.md` | 16 EN mirrors + EN index | maintainer, via PR |
+| `knowledge/methods_en/` + `INDEX_EN.md` | 111 EN mirrors + EN index | maintainer, via PR |
 | `knowledge/templates/`, `knowledge/rubrics/` | document templates, grading rubrics | maintainer |
 | `config/models.json` | models per task, profiles | agent owner |
 | `config/question_blocks.json` | per-step question blocks | agent owner |
-| `.claude/agents/` | 8 subagents | maintainer |
-| `.claude/skills/` | 120 skills | maintainer / library |
+| `.claude/agents/` | 10 subagents | maintainer |
+| `.claude/skills/` | 102 skills | maintainer / library |
 | `.claude/hooks/` | 4 hook events + `_common.py` + error log | maintainer |
 | `projects/<slug>/` | task materials: `sources/`, `outputs/`, `analysis/`, `interviews/` | agent, during work |
 | `projects/<slug>/state.json`, `claims.jsonl`, `decisions.jsonl`, `log.jsonl` | task state | only via `pfs` |
@@ -162,8 +162,8 @@ Full reference — [[CLI-Reference-EN]].
 
 - [ ] `python3 --version` → 3.9+
 - [ ] `git clone` done, you are in the repo root
-- [ ] `python3 -m tools.pfs doctor` — Python OK, 88 cards, PDF tools (optional)
-- [ ] `python3 -m unittest discover -s tests` — 103 tests green
+- [ ] `python3 -m tools.pfs doctor` — Python OK, 111 cards, PDF tools (optional)
+- [ ] `python3 -m unittest discover -s tests` — 949 tests green
 - [ ] The folder is open in your LLM environment
 - [ ] The task sent, the agent asked ≤3 brief questions
 - [ ] `pfs status` shows `Step 0/12 intake` and your project

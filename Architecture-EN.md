@@ -16,7 +16,7 @@ and executor: it picks the next action, searches, reads, writes. The repository 
 | Rules & process | `AGENTS.md` (+ `CLAUDE.md`, `.cursor/rules/`) | — | 12-step process, evidence rules, command cheat-sheet |
 | Procedures | `.claude/skills/` | 120 | step methodologies and applied techniques |
 | Helpers | `.claude/agents/` | 8 | roles with restricted tools and their own model — [[Subagents-EN]] |
-| Knowledge | `knowledge/` | 88 RU maps + 16 EN mirrors | method maps, templates, quality rubric — [[Knowledge-Base-EN]] |
+| Knowledge | `knowledge/` | 111 RU maps + 111 EN mirrors | method maps, templates, quality rubric — [[Knowledge-Base-EN]] |
 | Tools with guarantees | `tools/pfs` (CLI + MCP) | 18 MCP tools | source accounting, claim types, checks, state — [[MCP-Server-EN]] |
 | Events | `.claude/hooks/` | 5 | session automation, domains, journal, cost — [[Hooks-EN]] |
 | Settings | `config/` | 3 files | models, pricing, quality gate — [[Routing-and-Models-EN]], [[Quality-Gates-EN]] |
@@ -47,8 +47,8 @@ results, makes the work unauditable:
 
 | Layer | Location | Who changes it | Examples |
 |---|---|---|---|
-| 1. Permanent instructions | `AGENTS.md`, `CLAUDE.md`, `.claude/agents/`, `.claude/skills/` | methodology owner via PR | evidence rules, process, 120 skills |
-| 2. Methodological knowledge | `knowledge/methods/` (88 RU + 16 EN), `knowledge/templates/`, `knowledge/rubrics/`, `knowledge/INDEX.md` | methodology owner via PR | map `M-jtbd`, `comms_strategy.md` template, 22-point rubric |
+| 1. Permanent instructions | `AGENTS.md`, `CLAUDE.md`, `.claude/agents/`, `.claude/skills/` | methodology owner via PR | evidence rules, process, 102 skills |
+| 2. Methodological knowledge | `knowledge/methods/` (111 RU + 111 EN), `knowledge/templates/`, `knowledge/rubrics/`, `knowledge/INDEX.md` | methodology owner via PR | map `M-jtbd`, `comms_strategy.md` template, 22-point rubric |
 | 3. Settings | `config/models.json`, `config/pricing.json`, `config/quality_gate.json`, `config/question_blocks.json` | agent owner | which model solves which task; required document sections |
 | 4. Project material | `projects/<slug>/sources/` (S###.md + raw/), `interviews/`, `analysis/` | the agent during work | source extracts, transcripts, calculation scripts |
 | 5. Task state | `projects/<slug>/state.json`, `claims.jsonl`, `decisions.jsonl`, `log.jsonl`, `costs.json`, `sources.jsonl` | **only via `pfs`** | steps, claim registry, decisions, journal |
@@ -137,7 +137,7 @@ The "don't invent" rules are implemented as checks in `tools/pfs`, not as prompt
 | Quality gate | `check.py` driven by `config/quality_gate.json` | errors −10 points, warnings −2 (see [[Quality-Gates-EN]]) |
 | Idempotency | repeated `source add` / `claim add` / step marks / cost entries create no duplicates | after a crash the command can be safely re-run |
 
-The guarantees themselves are testable: **103 tests** (`python3 -m unittest discover -s tests`) on
+The guarantees themselves are testable: **949 tests** (`python3 -m unittest discover -s tests`) on
 pure Python stdlib — zero external dependencies (Python 3.9+). Requirement → proof matrix:
 [[Compliance-EN]]; the verification run: [[Verification]].
 

@@ -31,7 +31,7 @@ pfs ([[Lovable]]).
 |---|---|---|---|
 | 1 | `pfs_status` | — | active project state: steps, next action, questions for the owner, cost |
 | 2 | `pfs_route` | `request`, `override` | request scenario, required maps and per-step models; `override` forces a scenario |
-| 3 | `pfs_kb_search` | **`query`**, `with_project` | BM25 search over the knowledge base (88 RU maps + 16 EN mirrors) with Russian stemming |
+| 3 | `pfs_kb_search` | **`query`**, `with_project` | BM25 search over the knowledge base (111 RU maps + 111 EN mirrors) with Russian stemming |
 | 4 | `pfs_source_add` | **`target`**, `title`, `origin`, `published` | register a source: URL or file (pdf/docx/xlsx/csv/html/md); origin: public/own/interview/synthetic |
 | 5 | `pfs_claim_add` | **`text`**, **`kind`**, `source`, `derived_from`, `confidence`, `quote` | write a claim (fact/hypothesis/forecast/assumption/inference); a fact requires a source |
 | 6 | `pfs_claims` | `kind` | table of active claims, filter by kind |

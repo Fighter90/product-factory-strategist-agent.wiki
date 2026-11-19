@@ -1,4 +1,4 @@
-# Subagents-EN — Subagents (8)
+# Subagents-EN — Subagents (10)
 
 > 🇷🇺 Русская версия: [[Subagents]]
 
@@ -18,6 +18,8 @@
 | `ux-analyst` | sonnet (balanced) | steps 2–4, product/competitor teardown | Screenshots, pages, journeys against 10 heuristics and CJM: screen → element → what is visible verbatim → heuristic → severity 0–4 → metric impact (hypothesis). Does not judge "beauty", asserts nothing absent from the material. Saves screen descriptions as sources (`pfs source add --text-file …`) |
 | `comms-strategist` | sonnet (balanced) | step 7, after the product strategy is approved | Communications strategy from `04_product_strategy.md`: same audience and metrics, barrier backed by C### or marked as hypothesis, table "Promise → Confirmation in product [C###] → Overselling risk". No confirmation — no promise. Two alternative phrasings of the key message for audience testing |
 | `router` | haiku (fast) | up front, when `pfs route` returns low confidence | Cheap classifier: one of `retention, go_to_market, messaging, monetization, growth, keep_or_kill`, answer strictly `scenario: …; confidence: …; why: …; ask: …`, then `pfs route --override <id>` |
+| `six-pager-writer` | opus (deep) | step 9 (review), each `pfs check --six-pager` cycle | Writes the six-pager text into the scaffold slots from the data pack `six_pager_pack` (PRO-46); working documents 00–07 are not an input and are never pasted in |
+| `editor` | haiku (fast) | step 9, right after the six-pager is assembled | Style pass on committee documents against STYLE_RU/EN: grammar, jargon and anglicisms, Russian calque in EN, officialese, claim tags; meaning, numbers and FAQ structure untouched (PRO-53) |
 
 ## How it works
 

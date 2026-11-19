@@ -37,8 +37,8 @@
 кто ответственный, метрика с порогом и датой, дата пересмотра, триггер, обязательства. Команды:
 `pfs decision add|due|list|status|done|rebase`. Подробности — [[Decisions-and-Monitoring]].
 
-**M-… — карта знаний (knowledge card)** — методический документ в `knowledge/methods/` (88 карт RU,
-16 EN-зеркал). ID вида `M-jtbd`, `M-unit-economics`. Поиск BM25: `pfs kb search "…"`, просмотр:
+**M-… — карта знаний (knowledge card)** — методический документ в `knowledge/methods/` (111 карт RU
++ 111 EN-зеркал). ID вида `M-jtbd`, `M-unit-economics`. Поиск BM25: `pfs kb search "…"`, просмотр:
 `pfs kb show <ID>`. Каталог — [[Methods-Catalog]].
 
 **K1, K2 — обязательство (commitment)** — конкретное действие из решения D###: что сделать, кто отвечает,

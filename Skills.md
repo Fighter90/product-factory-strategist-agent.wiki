@@ -1,18 +1,18 @@
-# Skills — 120 навыков
+# Skills — 102 навыка
 > 🇬🇧 English: [[Skills-EN]]
 
 
-> Источник: `.claude/skills/` (120 папок), README.md, docs/SKILLS.md. Навыки не заменяют процесс и `pfs` —
+> Источник: `.claude/skills/` (102 папки), README.md, docs/SKILLS.md. Навыки не заменяют процесс и `pfs` —
 > это библиотека техник, которые подключаются там, где нужны.
 
 ## Четыре группы (Groups)
 
 ```mermaid
 flowchart TB
-  SK["120 навыков"] --> B["Базовые 13 — шаги процесса"]
+  SK["102 навыка"] --> B["Базовые 13 — шаги процесса"]
   SK --> P["Product-skills 27 — процедуры методов"]
-  SK --> L["Личная библиотека ~60 — дизайн · маркетинг · наука · документы/медиа · режимы мышления · мета"]
-  SK --> INT["Интеграции 6"]
+  SK --> L["Личная библиотека 58 — дизайн · маркетинг · наука · документы/медиа · режимы мышления · мета"]
+  SK --> INT["Интеграции 4"]
 ```
 
 ### 1. Базовые (13) — по шагам процесса
@@ -31,29 +31,26 @@ flowchart TB
 
 Каждый навык = процедура «как сделать» к карте «как думать».
 
-### 3. Личная библиотека (~60)
+### 3. Личная библиотека (58)
 
-- **Дизайн:** `design-ui`, `refero-design`, `frontend-design`, `make-interfaces-feel-better`,
-  `emil-design-eng`, `web-design-guidelines`, `hallmark` (anti-slop гейты)
-- **Маркетинг:** `ads`, `ad-creative`, `seo-audit`, `ai-seo`, `cro`, `pricing`, `offers`, `cold-email`,
-  `emails`, `launch`, `content-strategy`, `competitors`, `analytics`, `programmatic-seo`,
-  `directory-submissions`, `customer-research`, `marketing-psychology`, `prospecting`, `signup`,
-  `onboarding`, `paywalls`, `popups`, `referrals`, `co-marketing`, `public-relations`, `revops`,
-  `sales-enablement`, `lead-magnets`, `sms`, `social`, `video`, `image`, `event-prospecting`,
-  `company-research` и др.
-- **Наука:** `paper-lookup`, `research-lookup`, `literature-review`, `scientific-writing`,
-  `scientific-critical-thinking`, `peer-review`, `statistical-analysis`, `statsmodels`, `scikit-learn`,
-  `hypothesis-generation`, `pydeseq2`, `biopython`, `rdkit` и др.
-- **Документы/медиа:** `pdf`, `docx`, `pptx`, `xlsx`, `markitdown`, `officecli`, `generate-image`, `video`,
-  `infographics`, `scientific-slides`, `scientific-schematics`, `scientific-visualization`,
-  `latex-posters`, `matplotlib`, `seaborn`
-- **Режимы мышления:** `board-of-directors` (совет 5 перспектив + Red Team), `consciousness-council`,
-  `balanced`, `what-if-oracle`, `premortem` (предразбор провала), `dhdna-profiler`
-- **Мета:** `skill-creator`, `find-skills`, `shap`, `watch`, `transcribe`, `defuddle` и др.
+- **Дизайн (7):** `claudable-landing`, `design-ui`, `emil-design-eng`, `frontend-design`,
+  `make-interfaces-feel-better`, `refero-design`, `web-design-guidelines`
+- **Маркетинг и рост (25):** `ad-creative`, `ads`, `ai-seo`, `analytics`, `churn-prevention`,
+  `co-marketing`, `competitors`, `content-strategy`, `copywriting`, `cro`, `customer-research`,
+  `emails`, `launch`, `marketing-psychology`, `offers`, `onboarding`, `paywalls`, `pricing`,
+  `programmatic-seo`, `prospecting`, `revops`, `sales-enablement`, `seo-audit`, `signup`,
+  `site-architecture`
+- **Наука и данные (12):** `company-research`, `defuddle`, `exploratory-data-analysis`,
+  `hypothesis-generation`, `literature-review`, `peer-review`, `research-lookup`,
+  `scientific-critical-thinking`, `scientific-writing`, `statistical-analysis`, `transcribe`, `watch`
+- **Документы/медиа (12):** `brief-response`, `docx`, `generate-image`, `infographics`, `markitdown`,
+  `matplotlib`, `officecli`, `pdf`, `pptx`, `scientific-visualization`, `video`, `xlsx`
+- **Мета (2):** `balanced` (честная многокритериальная дискуссия), `find-skills` (поиск и установка
+  навыков под задачу)
 
-### 4. Интеграции (6)
+### 4. Интеграции (4)
 
-`hallmark` · `board-of-directors` · `premortem` · `rea` (reverse-engineering страниц и форматов) ·
+`ph-trends` (тренды Product Hunt → применение к продукту) · `premortem` (предразбор провала) ·
 `sdd` (дисциплина разработки самого агента) · `deck` (презентация из six-pager: officecli → PPTX,
 HTML-fallback `pfs export --deck`, визуалы Higgsfield, web-версия Lovable)
 
@@ -63,8 +60,8 @@ HTML-fallback `pfs export --deck`, визуалы Higgsfield, web-версия L
    («сделай premortem», «оцени лендинг по веб-гайдлайнам»).
 2. **Явно** — «используй skill `<имя>`: `<задача>`».
 3. **В процессе агента** — по шагам: `pfs step` печатает обязательные карты, а навыки включаются на шагах
-   (options → `options` + red-team + `board-of-directors` для дорогих решений; decision → `decision-support`
-   + `premortem` — ПОСЛЕ черновика D### и ДО утверждения; research → `deep-research` / `rea` для JS-страниц).
+   (options → `options` + red-team; decision → `decision-support` + `premortem` — ПОСЛЕ черновика D###
+   и ДО утверждения; review → `six-pager` + `brief-response`; research → `deep-research`).
 
 ## Правило приоритета
 

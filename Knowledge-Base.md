@@ -19,10 +19,10 @@
 | `knowledge/INDEX.md` | навигация: какая карта нужна на каком шаге | `pfs kb index` |
 | `knowledge/INDEX_EN.md` | английская навигация по всей базе | `pfs kb index` |
 
-**Объём:** 88 карт (RU + 16 EN-зеркал) по категориям (RU-канон), 16 EN-зеркал PM-подходов. Категории:
+**Объём:** 111 карт (RU-канон) + 111 EN-зеркал — полная двуязычная база. Категории:
 
-- стратегия и рост · юнит-экономика и монетизация · продуктовый менеджмент
-- UX и клиентские метрики · анализ данных и эксперименты · платформенные решения · Gen AI в продукте
+- стратегия и рост · UX и клиентские метрики · продуктовый менеджмент
+- сквозные дисциплины · анализ данных и эксперименты · Gen AI в продукте · продукт · синтез
 
 Каждая карта — **только методика и алгоритм, без брендов**. Поле `sources` — происхождение материала;
 домашние работы и персональные данные не включаются. Поверх категорий — фреймворковый слой:
@@ -56,13 +56,11 @@ related: [M-competitors, M-market-sizing]
 
 ## EN-зеркала и INDEX_EN (English mirrors)
 
-Канон — русский: карты ищутся и читаются как RU, так и EN. В `knowledge/methods_en/` лежат английские
-резюме ключевых PM-подходов (16 карт): Continuous Discovery, PMF Survey (Sean Ellis), Lean Startup,
-North Star Playbook, Crossing the Chasm, Dual-Track Agile, Wardley Mapping, Strategy by lifecycle,
-Van Westendorp, Prioritization RICE/WSJF, Event Taxonomy, Retention Curves, GTM Launch, GenAI Evals,
-GenAI Feature Patterns, Positioning by Dunford. `knowledge/INDEX_EN.md` — английская навигация:
-сначала раздел «PM approaches (EN summaries available)», затем полный список карт с EN-заголовками.
-Зеркала добавляются постепенно (`more EN mirrors are added progressively`).
+Канон — русский: карты ищутся и читаются как RU, так и EN. В `knowledge/methods_en/` — английские
+зеркала всех карт (**111**): полная двуязычная база (началась с ключевых PM-подходов — Continuous
+Discovery, PMF Survey, Lean Startup, Wardley Mapping и др. — и доведена до полного паритета).
+`knowledge/INDEX_EN.md` — английская навигация: сначала раздел «PM approaches (EN summaries available)»,
+затем полный список карт с EN-заголовками.
 
 ## Поиск и навигация (Search)
 

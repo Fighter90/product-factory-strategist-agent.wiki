@@ -37,7 +37,8 @@ links to sources/claims. Referenced in documents as `[C###]`. Commands:
 the owner, a metric with a threshold and date, a review date, a trigger, commitments. Commands:
 `pfs decision add|due|list|status|done|rebase`. Details — [[Decisions-and-Monitoring-EN]].
 
-**M-… — knowledge card** — a method document in `knowledge/methods/` (88 RU cards, 16 EN mirrors).
+**M-… — knowledge card** — a method document in `knowledge/methods/` (111 RU cards + 111 EN mirrors —
+the full bilingual base).
 IDs like `M-jtbd`, `M-unit-economics`. BM25 search: `pfs kb search "…"`, view: `pfs kb show <ID>`.
 Catalog — [[Methods-Catalog-EN]].
 

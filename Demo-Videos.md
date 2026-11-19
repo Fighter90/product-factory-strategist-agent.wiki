@@ -1,14 +1,14 @@
 # Видеоразборы демо «Связь для близких»
 
-Демо-проект: бриф заказчика (учебный рынок мобильного оператора) — полный 12-шаговый прогон агента «Стратег Фабрики продуктов». Стратегии — в [`BRIEF_RESPONSE.md`](https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/связь-для-близких-и-собственных-устройств/outputs/BRIEF_RESPONSE.md) (один документ из пяти частей, как требует бриф).
+Демо-проект: бриф заказчика (учебный рынок мобильного оператора) — полный 12-шаговый прогон агента «Стратег Фабрики продуктов». Полный разбор демо — [[Demo-Connection-Loved-Ones]]. Стратегии — в [`BRIEF_RESPONSE.md`](https://github.com/Fighter90/product-factory-strategist-agent/blob/main/projects/связь-для-близких-и-собственных-устройств/outputs/BRIEF_RESPONSE.md) (один документ из пяти частей, как требует бриф).
 
-## RU-обзор (4:20)
+## RU-обзор (4:22)
 
 Сквозной путь: **запрос → работа агента (12 шагов) → варианты + red team (20 ударов) → стратегии → продолжение после перерыва → финишный пакет (11 артефактов)**.
 
 Файл: `video/svyaz-overview-RU.mp4` (репозиторий) · хостинг-ссылка — добавляется перед подачей (PRO-113).
 
-## EN-обзор (4:14)
+## EN-обзор (4:16)
 
 Same walkthrough in English: request → agent work → options → strategy → resume after a break → final package.
 

@@ -2,7 +2,11 @@
 
 > 🇬🇧 English: [[Methods-Catalog-EN]]
 
-> Каталог всех **88 методических карт** `knowledge/methods/` по категориям (поле `course` во
+> ⚠️ **Снапшот на v1.0.0 (88 карт).** База выросла до **111 карт** (strategy 37 · ux 21 · pm 16 ·
+> skills 13 · data 12 · ai 6 · product 4 · synthesis 2) + 111 EN-зеркал — полная двуязычная база.
+> Актуальный список: `knowledge/INDEX.md` или `pfs kb index`; поиск — `pfs kb search "запрос"`.
+
+> Каталог методических карт `knowledge/methods/` по категориям (поле `course` во
 > frontmatter): id, название и одна строка «зачем». Источники: `knowledge/INDEX.md`, `INDEX_EN.md`,
 > frontmatter карт. Открыть карту: `pfs kb show <id>`; найти по смыслу: `pfs kb search "запрос"`.
 > Устройство карты и базы — [[Knowledge-Base]]; готовые сценарии «какие карты на какой задаче» — [[Recipes]].

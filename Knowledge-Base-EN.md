@@ -13,14 +13,14 @@ materials live separately (`projects/<slug>/`), process rules live in `AGENTS.md
 
 | Folder | Contents | Who changes it |
 |---|---|---|
-| `knowledge/methods/` | **88 methodology cards** — one card = one method (RU canon) | methodology owner, via PR |
-| `knowledge/methods_en/` | **16 EN mirrors** of key cards (PM approaches) | methodology owner |
+| `knowledge/methods/` | **111 methodology cards** — one card = one method (RU canon) | methodology owner, via PR |
+| `knowledge/methods_en/` | **111 EN mirrors** — the full bilingual base | methodology owner |
 | `knowledge/templates/` | templates of output documents (situation, options, strategies, validation plan, six-pager) | methodology owner |
 | `knowledge/rubrics/` | quality criteria for the agent and the reviewer subagent | methodology owner |
 | `knowledge/INDEX.md` | navigation: which card belongs to which step | `pfs kb index` |
 | `knowledge/INDEX_EN.md` | English navigation over the whole base | `pfs kb index` |
 
-**Volume:** 88 cards (RU canon) + 16 EN mirrors + INDEX_EN.md. Every card contains **method and
+**Volume:** 111 cards (RU canon) + 111 EN mirrors + INDEX_EN.md. Every card contains **method and
 algorithm only, no brands**: the `sources` field records where the material comes from (course or
 textbook, without company names); homework and personal data are never included.
 
@@ -76,22 +76,21 @@ mention — EN mirrors live separately in `methods_en/`); metric formulas carry 
 
 ---
 
-## The 88 cards by category (Categories)
+## The 111 cards by category (Categories)
 
-A card's category is its `course` field. Distribution of all 88 cards:
+A card's category is its `course` field. Distribution of all 111 cards:
 
 | Category (course) | Cards | About | Example cards |
 |---|---|---|---|
-| `strategy` | 28 | strategy, growth, platforms, risks, reporting | `M-strategy-growth`, `M-risks`, `M-six-pager`, `M-team`, `M-outcome-roadmap`, `M-platform-economics` |
-| `ux` | 19 | research, interviews, CJM, USP, loyalty | `M-jtbd`, `M-in-depth-interviews`, `M-cjm`, `M-usp`, `M-loyalty-metrics`, `M-synthetic-respondents` |
-| `pm` | 11 | product management and lifecycle | `M-product-metrics`, `M-roadmap`, `M-solution-design`, `M-mvp-pilots`, `M-pmf-scaling`, `M-decision-daci` |
-| `skills` | 11 | cross-cutting disciplines: economics, models, market | `M-unit-economics`, `M-traction-model`, `M-market-sizing`, `M-monetization`, `M-source-criticism`, `M-skills-map` |
-| `data` | 8 | data and experiments | `M-ab-testing`, `M-sql-for-pm`, `M-retention-curves`, `M-basic-statistics-pm`, `M-forecasting-product`, `M-event-taxonomy` |
-| `product` | 4 | modern PM approaches (have EN mirrors) | `M-continuous-discovery`, `M-dual-track-agile`, `M-pmf-survey`, `M-positioning-dunford` |
-| `ai` | 3 | GenAI products | `M-genai-product-development`, `M-genai-assistant-architecture`, `M-genai-prototyping` |
-| `gen-ai` | 2 | quality and patterns of AI features | `M-genai-evals`, `M-genai-feature-patterns` |
+| `strategy` | 37 | strategy, growth, platforms, risks, reporting | `M-strategy-growth`, `M-risks`, `M-six-pager`, `M-team`, `M-outcome-roadmap`, `M-platform-economics` |
+| `ux` | 21 | research, interviews, CJM, USP, loyalty | `M-jtbd`, `M-in-depth-interviews`, `M-cjm`, `M-usp`, `M-loyalty-metrics`, `M-synthetic-respondents` |
+| `pm` | 16 | product management and lifecycle | `M-product-metrics`, `M-roadmap`, `M-solution-design`, `M-mvp-pilots`, `M-pmf-scaling`, `M-decision-daci` |
+| `skills` | 13 | cross-cutting disciplines: economics, models, market | `M-unit-economics`, `M-traction-model`, `M-market-sizing`, `M-monetization`, `M-source-criticism`, `M-skills-map` |
+| `data` | 12 | data and experiments | `M-ab-testing`, `M-sql-for-pm`, `M-retention-curves`, `M-basic-statistics-pm`, `M-forecasting-product`, `M-event-taxonomy` |
+| `ai` | 6 | GenAI products: development, features, evals | `M-genai-product-development`, `M-genai-assistant-architecture`, `M-genai-evals`, `M-genai-feature-patterns` |
+| `product` | 4 | modern PM approaches (EN mirrors) | `M-continuous-discovery`, `M-dual-track-agile`, `M-pmf-survey`, `M-positioning-dunford` |
 | `synthesis` | 2 | frameworks that tie everything together | `M-double-diamond`, `M-product-frameworks` |
-| **Total** | **88** | | |
+| **Total** | **111** | | |
 
 Plus EN summaries for strategic and product cards: `M-crossing-chasm`, `M-wardley-mapping`,
 `M-north-star-playbook`, `M-product-lifecycle-strategy`, `M-van-westendorp`, `M-prioritization-ricews`,
@@ -141,7 +140,7 @@ holds English summaries of the key PM approaches — **16 cards**:
 | `M-positioning-dunford-en` | Positioning by April Dunford |
 
 `knowledge/INDEX_EN.md` is the English navigation: the "PM approaches (EN summaries available)"
-section first, then the full list of all 88 cards with EN titles, course groups (`Strategy`, `pm`,
+section first, then the full list of all 111 cards with EN titles, course groups (`Strategy`, `pm`,
 `UX`, `skills`, `synthesis`), and a search hint. Mirrors are added progressively — the canonical
 RU cards remain the source of truth.
 

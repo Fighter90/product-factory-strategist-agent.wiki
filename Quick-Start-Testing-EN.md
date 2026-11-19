@@ -112,4 +112,4 @@ In OpenCode: `/mcp` — every server shows "connected"
 
 - A mismatch with a "✅ criterion" is a bug: file a Linear issue labeled `swarm` —
   the swarm fixes it and ships a release.
-- Common failures and remediation — [[Administrator-Guide-EN]], "Diagnostics".
+- Common failures and remediation — [[Troubleshooting-EN]]; "Diagnostics" — [[Help-EN]].

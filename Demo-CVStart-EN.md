@@ -2,6 +2,9 @@
 
 > 🇷🇺 Русская версия: [[Demo-CVStart]]
 
+> **Note:** this is the previous demo (archive). The current demo project — the customer brief
+> "Connection for loved ones": [[Demo-Connection-Loved-Ones]].
+
 > Source of facts: `projects/демо/` in the repository — `outputs/` (REPORT.md, SIX_PAGER_RU/EN, 00…07),
 > `claims.jsonl`, `decisions.jsonl`, `log.jsonl`, `state.json`. Everything below is reproducible with the
 > commands in "Verify it yourself" — this is a snapshot of the demo project files, not a retelling from memory.

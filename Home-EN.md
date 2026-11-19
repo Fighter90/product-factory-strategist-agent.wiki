@@ -2,6 +2,16 @@
 
 > 🇷🇺 Русская версия: [[Home]]
 
+## 🎬 Demo videos (RU 4:22 · EN 4:16)
+
+Demo project "Connection for loved ones" (customer brief): full 12-step run — 26 claims, red team 20 hits, decision D001.
+
+| RU (4:22) | EN (4:16) |
+|---|---|
+| [![RU](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/assets/video-ru-poster.png)](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/video/svyaz-overview-RU.mp4) | [![EN](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/assets/video-en-poster.png)](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/video/svyaz-overview-EN.mp4) |
+
+Details: [[Demo-Connection-Loved-Ones]] · videos explained: [[Demo-Videos]]
+
 An AI agent for a digital product leader: from a vague request (“why is retention dropping,” “who do we sell
 the new service to,” “what do we tell our audience”) to a **verifiable** picture of the situation, meaningfully
 different options, and aligned product and communication strategies. After a decision is made, the agent keeps
@@ -17,12 +27,12 @@ sources, claims, checks, decisions, and cost.
 | What | How many | Where to look |
 |---|---|---|
 | Process steps | **12** (intake → monitoring) | [[Architecture-EN]] · [[Workflow-Walkthrough-EN]] |
-| Knowledge cards | **88** (RU) + **16** EN mirrors + `INDEX_EN.md` | [[Knowledge-Base-EN]] · [[Methods-Catalog-EN]] |
-| Skills | **120** | [[Skills-EN]] |
-| Subagents | **8** | [[Subagents-EN]] |
+| Knowledge cards | **111** (RU) + **111** EN mirrors + `INDEX_EN.md` | [[Knowledge-Base-EN]] · [[Methods-Catalog-EN]] |
+| Skills | **102** | [[Skills-EN]] |
+| Subagents | **10** | [[Subagents-EN]] |
 | Hooks | **5** (scripts in `.claude/hooks/`) | [[Hooks-EN]] |
 | MCP tools | **18** | [[MCP-Server-EN]] |
-| Tests | **103** (`python3 -m unittest discover -s tests`) | [[Verification]] |
+| Tests | **949** (`python3 -m unittest discover -s tests`) | [[Verification]] |
 | External dependencies | **0** — Python 3.9+ stdlib only | [[Quick-Setup-EN]] |
 
 The evidence chain: **S###** (sources) → **C###** (claims with a type and strength grade A–D) → **D###**
@@ -57,23 +67,24 @@ A full walkthrough with commands — [[Workflow-Walkthrough-EN]].
 | Product team | a shared language: claims with sources instead of “I feel”, six documents as step artifacts |
 | Analyst | `pfs data profile/cohort/funnel/stats` — reproducible calculations tied to C### |
 | Community/content lead | a communication strategy with an “promise → proof” table |
-| Repo contributor | clear gates: `pfs check --strict`, 103 tests, knowledge cards via PR |
+| Repo contributor | clear gates: `pfs check --strict`, 949 tests, knowledge cards via PR |
 
 ## Demo project: a snapshot
 
 | Parameter | Value |
 |---|---|
-| Task | a commercial version of cvstart.org and a go-to-market strategy |
-| Sources | 10 (S001–S011): product, resume-builder market, competitor pricing, ATS, synthetic data |
-| Claims | 20 (C001–C020): 12 facts, 4 hypotheses, 4 assumptions, grades A–D |
-| Options | 5 (A–E), including “leave as is” and “shut down” |
-| Red team | 20 hits: 15 objections + 5 hidden assumptions |
-| Choice | B — hosted freemium SaaS: Free BYOK / Pro $12 / Unlimited $29 |
-| Validation plan | 90 days: ≥40 paying continue / 20–40 change / <20 stop |
-| Decision | D001: beta in 3 EN geos, review 2027-02-10 |
-| Artifacts | six-pager RU+EN (MD/PDF/DOCX), 4 Excel workbooks, `check --strict` 100/100 |
+| Task | a customer brief: a fictional mobile operator — who to help first (families vs. multi-SIM owners), what to change, where the money is |
+| Sources | 4 (S001–S004): the brief, 2 AI respondents (marked `origin=synthetic` — hypotheses only), a mockup |
+| Claims | 26 active (C001–C027): 10 facts, 8 assumptions, 4 hypotheses, 4 inferences; history preserved |
+| Options | 5 (A–E), including “leave as is” and “shut down the service” |
+| Red team | 20 hits: 15 objections + 5 hidden assumptions, built into thresholds |
+| Choice | B — “Warning before the balance runs out”: organizer alerts, granular consents |
+| Validation plan | A/B pilot on 600 family groups, ITT; expansion only at effect ≥−3 p.p. |
+| Decision | D001 accepted: pilot by end of Q1, review 2027-04-30, 4 commitments on tracking |
+| Artifacts | BRIEF_RESPONSE (a 5-part memo, as the brief requires), REPORT (MD/DOCX/PDF), six-pager RU+EN, 4 Excel workbooks, deck, `check --strict` 0 errors |
 
-Full walkthrough — [[Demo-CVStart-EN]]; replay the scenario — [[Workflow-Walkthrough-EN]].
+Full walkthrough — [[Demo-Connection-Loved-Ones]]; the previous demo (archive) — [[Demo-CVStart-EN]];
+replay the scenario — [[Workflow-Walkthrough-EN]].
 
 ## Quick start
 
@@ -81,7 +92,7 @@ Full walkthrough — [[Demo-CVStart-EN]]; replay the scenario — [[Workflow-Wal
 git clone https://github.com/Fighter90/product-factory-strategist.git
 cd product-factory-strategist
 python3 -m tools.pfs doctor                     # environment: Python, PDF tools, knowledge base
-python3 -m unittest discover -s tests           # 103 tests
+python3 -m unittest discover -s tests           # 949 tests
 # open the folder in Claude Code / Cursor / OpenCode and write a task:
 # “Paid spam protection is losing subscribers. What do we do, and what do we tell them?”
 ```
@@ -107,13 +118,13 @@ approval** (step 10). After a break, open a new chat — the SessionStart hook f
 - [[Architecture-EN]] — layers, 12 steps, guarantees enforced in code
 - [[Workflow-Walkthrough-EN]] — end-to-end scenario: commands and artifacts per step
 - [[Routing-and-Models-EN]] — task routing, model profiles, escalation
-- [[Knowledge-Base-EN]] — 88 method cards, BM25 search, EN mirrors and `INDEX_EN.md`
+- [[Knowledge-Base-EN]] — 111 method cards + 111 EN mirrors, BM25 search, `INDEX_EN.md`
 - [[Methods-Catalog-EN]] — card catalog by category with `M-…` IDs
-- [[Skills-EN]] — 120 skills: structure, invocation, groups
+- [[Skills-EN]] — 102 skills: structure, invocation, groups
 - [[Quality-Gates-EN]] — what `pfs check --strict` checks and how to reach 100/100
 
 ### Components
-- [[Subagents-EN]] — 8 subagents: roles and models
+- [[Subagents-EN]] — 10 subagents: roles and models
 - [[Hooks-EN]] — SessionStart / PreToolUse / PostToolUse / Stop
 - [[MCP-Server-EN]] — 18 pfs-strategist tools + Linear/Lovable/Rea
 
@@ -125,7 +136,7 @@ approval** (step 10). After a break, open a new chat — the SessionStart hook f
 
 ### Demo & transparency
 - [[Demo-CVStart-EN]] — full walkthrough of the CVStart demo project (six-pager RU/EN, 100/100)
-- [[Verification]] — how the build was verified (103 tests)
+- [[Verification]] — how the build was verified (949 tests)
 - [[Changelog]] — version history
 - [[Submission]] — v1.0.0 release materials
 

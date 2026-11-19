@@ -22,7 +22,7 @@ Higgsfield, Feynman) are optional and configured separately.
 
 **Does it only work in Claude Code?**
 No. The process and commands work everywhere (via `AGENTS.md`); in Claude Code you additionally get
-4 hook events (+ `_common.py`), 8 subagents, and 120 skills. Environment comparison — table below.
+5 hook scripts (+ `_common.py`), 10 subagents, and 102 skills. Environment comparison — table below.
 
 ## Process
 
@@ -162,7 +162,7 @@ In hook-less environments, start the chat with “read AGENTS.md and run `python
 
 ## Subagents and models
 
-**What do the 8 subagents do, and when are they visible?**
+**What do the 10 subagents do, and when are they visible?**
 Subagents are background roles in Claude Code: `researcher` (reading long sources), `red-team` (attacking
 options), `evidence-auditor` (rubric grading), `data-analyst` (calculations, including `pfs calc`),
 `synthetic-respondent` (AI respondents — hypotheses only), `comms-strategist`, `ux-analyst`, `router`.
@@ -184,7 +184,7 @@ If `pfs check` finds errors in a step's result twice in a row, or the grader giv
 
 **How do I find the right methodology?**
 ```bash
-pfs kb search "cohort retention analysis"     # BM25 search across 88 cards
+pfs kb search "cohort retention analysis"     # BM25 search across 111 cards
 pfs kb show M-unit-economics                  # show a card
 pfs kb index                                  # rebuild indexes, validate links
 ```

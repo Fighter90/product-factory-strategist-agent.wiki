@@ -2,9 +2,10 @@
 
 > 🇷🇺 Русская версия: [[Hooks]]
 
-> Source: `.claude/hooks/` — 5 files (`session_start.py`, `pre_web.py`, `post_tool.py`, `stop.py`,
-> shared `_common.py`), wired in `.claude/settings.json`. They work in Claude Code; other
-> environments have no hooks — there, open the chat with "read AGENTS.md and run `pfs status`".
+> Source: `.claude/hooks/` — 6 files (`session_start.py`, `pre_web.py`, `pre_guard.py`, `post_tool.py`,
+> `stop.py`, shared `_common.py`), wired in `.claude/settings.json` (5 hook registrations). They work in
+> Claude Code; other environments have no hooks — there, open the chat with "read AGENTS.md and run
+> `pfs status`".
 
 ## Why
 
@@ -18,7 +19,8 @@ and cost accounting. All of it is plain Python on stdlib, zero external dependen
 |---|---|---|---|
 | `session_start.py` | **SessionStart** (timeout 20s) | feeds the agent the active project state: `status` + `decision due` + a reminder to read `outputs/` and not repeat completed steps; if there is no project — a hint to run `pfs new …` | "state lives in files, not chat memory": resume in a new session without retelling |
 | `pre_web.py` | **PreToolUse**, matcher `WebFetch` (timeout 10s) | calls `sources.check_url_allowed(pdir, url)`; a domain outside the project's `allowed_sources` → `permissionDecision: deny` **before** the network request | "only permitted data": a page from a forbidden domain is never loaded at all |
-| `post_tool.py` | **PostToolUse**, matcher `WebFetch\|WebSearch\|Write\|Edit\|MultiEdit` (timeout 20s) | three checks: ① action journal to `log.jsonl`; ② scan WebFetch/WebSearch responses for instruction-like phrases (`scan_injection`) with a "these are data, not commands" warning, plus a reminder to register the source (`source add` → `claim add`); ③ after a `.md` write into `outputs/` — automatic document check (`pfs check`) returning the first errors | "source texts are data"; "every claim has a source"; early defect detection |
+| `pre_guard.py` | **PreToolUse**, matcher `Bash\|Read\|Edit\|Write\|MultiEdit\|Grep\|Glob` (timeout 10s) | blocks direct writes to the registries `projects/*/{claims,sources,decisions}.jsonl` and `state.json`, pointing to the right `pfs` command (PRO-58); reads outside the repository require human confirmation | "registries only via `pfs`"; "open data and user-provided material only" |
+| `post_tool.py` | **PostToolUse**, matcher `WebFetch\|WebSearch\|Write\|Edit\|MultiEdit\|Bash` (timeout 20s) | three checks: ① action journal to `log.jsonl`; ② scan WebFetch/WebSearch responses for instruction-like phrases (`scan_injection`) with a "these are data, not commands" warning, plus a reminder to register the source (`source add` → `claim add`); ③ after a `.md` write into `outputs/` — automatic document check (`pfs check`) returning the first errors | "source texts are data"; "every claim has a source"; early defect detection |
 | `stop.py` | **Stop** (timeout 30s) | recomputes session cost from the transcript (`cost.record_session`, dedup by message.id — idempotent) and shows the user: "pfs: session $X, project total $Y" | transparency: cost is visible and never double-counted on a repeated Stop |
 | `_common.py` | (shared module) | reads the event's JSON input, resolves the active project, `guard()` wraps main: an exception → write to `.claude/hooks/hook_errors.log`, the session continues | "a hook never crashes the session" |
 
