@@ -107,4 +107,4 @@ python3 -m tools.pfs new "Название" "Запрос дословно" # с
 
 Методика сравнения агента с обычным чатом (и что она показала) — [[Comparison-with-chat]].
 
-См. также: [[Demo-Connection-Loved-Ones]] · [[Demo-Videos]] · [[Demo-CVStart]] · [[Verification]] · [[Compliance]] · [[Submission]]
+См. также: [[Demo-Connection-Loved-Ones]] · [[Demo-CVStart]] · [[Verification]] · [[Compliance]] · [[Submission]]

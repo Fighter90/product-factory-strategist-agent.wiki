@@ -76,4 +76,4 @@ python3 -m tools.pfs check --strict    # 0 ошибок
 python3 -m tools.pfs decision due      # обязательства и дата пересмотра
 ```
 
-См. также: [[Demos]] · [[Demo-Videos]] · [[Demo-CVStart]] (архив) · [[Verification]] · [[Comparison-with-chat]]
+См. также: [[Demos]] · [[Demo-CVStart]] (архив) · [[Verification]] · [[Comparison-with-chat]]

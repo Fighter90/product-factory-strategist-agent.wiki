@@ -1,16 +1,5 @@
 # Стратег Фабрики продуктов — Wiki
 
-## 🎬 Demo videos (RU 4:22 · EN 4:16)
-
-Demo project 'Connection for loved ones' (customer brief): full 12-step run — 26 claims, red team 20 hits, decision D001.
-
-| RU (4:22) | EN (4:16) |
-|---|---|
-|  |  |
-
-Details: [Demo-Videos](Demo-Videos) · Screenshots and architecture: [Architecture](Architecture)
-
-
 > 🇬🇧 English: [[Home-EN]]
 
 
