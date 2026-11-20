@@ -133,7 +133,7 @@ study. This is the reference: the whole project folder can be published as is.
 grep -rn "sk-\|api_key\|password" projects/<slug>/   # no secrets allowed
 cat projects/<slug>/project.json                      # conscious allowed_sources
 python3 -m tools.pfs source list                      # every source's origin is correct
-python3 -m unittest discover -s tests                 # 949 tests OK ([[Verification]])
+python3 -m unittest discover -s tests                 # 969 tests OK ([[Verification]])
 ```
 
 See also: [[Architecture-EN]] · [[Hooks-EN]] · [[Quality-Gates-EN]] · [[Compliance-EN]] · [[FAQ-EN]] ·

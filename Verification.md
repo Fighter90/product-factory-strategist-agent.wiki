@@ -9,9 +9,9 @@
 git clone https://github.com/Fighter90/product-factory-strategist
 cd product-factory-strategist
 
-# 1. Инструменты: 949 тестов, Python stdlib, без pip install
+# 1. Инструменты: 969 тестов, Python stdlib, без pip install
 python3 -m unittest discover -s tests
-# Ожидание: "OK" (949 тестов). Каждый тест закрепляет правило инструмента:
+# Ожидание: "OK" (969 тестов). Каждый тест закрепляет правило инструмента:
 # факт без источника не записывается, синтетика ≠ факт, отзыв основания виден и т.д.
 
 # 2. Состояние окружения

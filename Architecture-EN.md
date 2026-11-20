@@ -137,7 +137,7 @@ The "don't invent" rules are implemented as checks in `tools/pfs`, not as prompt
 | Quality gate | `check.py` driven by `config/quality_gate.json` | errors −10 points, warnings −2 (see [[Quality-Gates-EN]]) |
 | Idempotency | repeated `source add` / `claim add` / step marks / cost entries create no duplicates | after a crash the command can be safely re-run |
 
-The guarantees themselves are testable: **949 tests** (`python3 -m unittest discover -s tests`) on
+The guarantees themselves are testable: **969 tests** (`python3 -m unittest discover -s tests`) on
 pure Python stdlib — zero external dependencies (Python 3.9+). Requirement → proof matrix:
 [[Compliance-EN]]; the verification run: [[Verification]].
 

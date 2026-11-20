@@ -133,7 +133,7 @@ r"(выполни|запусти|run|execute)\s+(команду|command)\s*[:`]"
 grep -rn "sk-\|api_key\|password" projects/<slug>/   # не должно быть секретов
 cat projects/<slug>/project.json                      # allowed_sources осознанные
 python3 -m tools.pfs source list                      # origin у всех источников корректный
-python3 -m unittest discover -s tests                 # 949 тестов OK ([[Verification]])
+python3 -m unittest discover -s tests                 # 969 тестов OK ([[Verification]])
 ```
 
 См. также: [[Architecture]] · [[Hooks]] · [[Quality-Gates]] · [[Compliance]] · [[FAQ]] ·

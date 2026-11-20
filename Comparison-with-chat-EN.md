@@ -25,7 +25,7 @@ commands, not by eye.
 | **Revision on new data** | ask again and the answer is rebuilt from scratch, losing the links | `claim supersede` (with history) → `pfs impact` (which conclusions, lines, decisions are affected) → `decision rebase` |
 | **State between sessions** | a new chat = lost context | state in files (`state.json`, registries); the SessionStart hook feeds the status and `decision due` into every new chat |
 | **The action log** | none | `log.jsonl`: what the agent did and when at each step; 12 steps with human pauses |
-| **Third-party verifiability** | "take my word for it" or read the text and google manually | commands: `unittest` (949 tests of the tool rules), `check --strict` (document gates; the demo — 100/100), `pfs impact`, `decision due` |
+| **Third-party verifiability** | "take my word for it" or read the text and google manually | commands: `unittest` (969 tests of the tool rules), `check --strict` (document gates; the demo — 100/100), `pfs impact`, `decision due` |
 
 ## The same number in two worlds
 
@@ -90,7 +90,7 @@ that is, in what can be checked after reading.
 
 | Level | What it verifies | Why a prompt cannot substitute it |
 |---|---|---|
-| `unittest` (949 tests) | the tool rules: no fact without a source; synthetic ≠ fact; sha256 dedup; SSRF protection; impact | executable code with guarantees, not a wish in a system prompt |
+| `unittest` (969 tests) | the tool rules: no fact without a source; synthetic ≠ fact; sha256 dedup; SSRF protection; impact | executable code with guarantees, not a wish in a system prompt |
 | `check --strict` | document compliance with the gates: tagged numbers, ≥3 options, "keep as is", objections per option, 5 sections of the validation plan | the gate fails with a non-zero exit code — CI can block "a document without evidence" |
 | Registries (S###/C###/D###) | the chain number → claim → source → decision | the links live in files and survive any session; the model does not "forget" them because it does not store them |
 

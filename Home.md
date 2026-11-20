@@ -24,7 +24,7 @@ Details: [Demo-Videos](Demo-Videos) · Screenshots and architecture: [Architectu
 
 - Репозиторий: https://github.com/Fighter90/product-factory-strategist
 - Сайт документации: https://strategyproduct.ru · Интерактивный разбор демо: strategyproduct.ru/demo.html
-- Модель в цифрах: **12 шагов** процесса · **111 карт (RU + 111 EN-зеркал)** базы знаний · **102 навыка** · **10 субагентов** · **5 хуков** · **18 MCP-инструментов** · **949 тестов** · CLI на чистом Python (ноль зависимостей)
+- Модель в цифрах: **12 шагов** процесса · **111 карт (RU + 111 EN-зеркал)** базы знаний · **102 навыка** · **10 субагентов** · **5 хуков** · **18 MCP-инструментов** · **969 тестов** · CLI на чистом Python (ноль зависимостей)
 
 ---
 
@@ -72,7 +72,7 @@ Details: [Demo-Videos](Demo-Videos) · Screenshots and architecture: [Architectu
 git clone https://github.com/Fighter90/product-factory-strategist.git
 cd product-factory-strategist
 python3 -m tools.pfs doctor                     # окружение
-python3 -m unittest discover -s tests           # 949 тестов
+python3 -m unittest discover -s tests           # 969 тестов
 # откройте папку в Claude Code / Cursor / OpenCode и напишите задачу:
 # «Платная защита от спама теряет подписчиков. Что делать и что говорить абонентам?»
 ```

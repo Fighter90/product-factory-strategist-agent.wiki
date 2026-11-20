@@ -150,7 +150,7 @@ Changes to `.claude/skills/` are made by the owner via PR:
    (fact without source, pauses, number tags).
 3. The registry `docs/SKILLS.md` gains a row; if the skill changes subagent behavior — `pfs models sync`.
 4. Verification: restart the environment session (skills load at startup), `python3 -m unittest
-   discover -s tests` — 949 tests.
+   discover -s tests` — 969 tests.
 
 ## Worked example: skill + step + card
 

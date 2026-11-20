@@ -51,7 +51,7 @@ Active project: none (pfs new / pfs use)
 ## Step 4. Tests
 
 ```bash
-python3 -m unittest discover -s tests      # 949 tests
+python3 -m unittest discover -s tests      # 969 tests
 ```
 
 All tests should pass in seconds — they cover the CLI: source/claim registries, Excel workbook quality,
@@ -163,7 +163,7 @@ Full reference — [[CLI-Reference-EN]].
 - [ ] `python3 --version` → 3.9+
 - [ ] `git clone` done, you are in the repo root
 - [ ] `python3 -m tools.pfs doctor` — Python OK, 111 cards, PDF tools (optional)
-- [ ] `python3 -m unittest discover -s tests` — 949 tests green
+- [ ] `python3 -m unittest discover -s tests` — 969 tests green
 - [ ] The folder is open in your LLM environment
 - [ ] The task sent, the agent asked ≤3 brief questions
 - [ ] `pfs status` shows `Step 0/12 intake` and your project

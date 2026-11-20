@@ -67,7 +67,7 @@ A full walkthrough with commands — [[Workflow-Walkthrough-EN]].
 | Product team | a shared language: claims with sources instead of “I feel”, six documents as step artifacts |
 | Analyst | `pfs data profile/cohort/funnel/stats` — reproducible calculations tied to C### |
 | Community/content lead | a communication strategy with an “promise → proof” table |
-| Repo contributor | clear gates: `pfs check --strict`, 949 tests, knowledge cards via PR |
+| Repo contributor | clear gates: `pfs check --strict`, 969 tests, knowledge cards via PR |
 
 ## Demo project: a snapshot
 
@@ -92,7 +92,7 @@ replay the scenario — [[Workflow-Walkthrough-EN]].
 git clone https://github.com/Fighter90/product-factory-strategist.git
 cd product-factory-strategist
 python3 -m tools.pfs doctor                     # environment: Python, PDF tools, knowledge base
-python3 -m unittest discover -s tests           # 949 tests
+python3 -m unittest discover -s tests           # 969 tests
 # open the folder in Claude Code / Cursor / OpenCode and write a task:
 # “Paid spam protection is losing subscribers. What do we do, and what do we tell them?”
 ```
@@ -136,7 +136,7 @@ approval** (step 10). After a break, open a new chat — the SessionStart hook f
 
 ### Demo & transparency
 - [[Demo-CVStart-EN]] — full walkthrough of the CVStart demo project (six-pager RU/EN, 100/100)
-- [[Verification]] — how the build was verified (949 tests)
+- [[Verification]] — how the build was verified (969 tests)
 - [[Changelog]] — version history
 - [[Submission]] — v1.0.0 release materials
 
