@@ -2,25 +2,6 @@
 
 > 🇷🇺 Русская версия: [[Home]]
 
-## 🎬 Demo videos (RU 4:22 · EN 4:16)
-
-Demo project "Connection for loved ones" (customer brief): full 12-step run — 26 claims, red team 20 hits, decision D001.
-
-| RU (4:22) | EN (4:16) |
-|---|---|
-| [![RU](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/assets/video-ru-poster.png)](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/video/svyaz-overview-RU.mp4) | [![EN](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/assets/video-en-poster.png)](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/video/svyaz-overview-EN.mp4) |
-
-Details: [[Demo-Connection-Loved-Ones]] · videos explained: [[Demo-Videos]]
-
-An AI agent for a digital product leader: from a vague request (“why is retention dropping,” “who do we sell
-the new service to,” “what do we tell our audience”) to a **verifiable** picture of the situation, meaningfully
-different options, and aligned product and communication strategies. After a decision is made, the agent keeps
-its grounds, tracks commitments, and revisits conclusions when new data arrives.
-
-This is not a program or a bot — it is a **repository folder** you open in an LLM environment (Claude Code,
-Cursor, Codex, OpenCode, Windsurf, Copilot). The environment reads `AGENTS.md` (rules and process),
-`knowledge/` (method cards), while the `pfs` tool (CLI and MCP server) keeps the research “bookkeeping”:
-sources, claims, checks, decisions, and cost.
 
 ## The model in numbers
 
