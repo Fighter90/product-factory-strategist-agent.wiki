@@ -6,7 +6,7 @@ Demo project 'Connection for loved ones' (customer brief): full 12-step run — 
 
 | RU (4:22) | EN (4:16) |
 |---|---|
-| [![RU](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/assets/video-ru-poster.png)](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/video/svyaz-overview-RU.mp4) | [![EN](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/assets/video-en-poster.png)](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/video/svyaz-overview-EN.mp4) |
+|  |  |
 
 Details: [Demo-Videos](Demo-Videos) · Screenshots and architecture: [Architecture](Architecture)
 

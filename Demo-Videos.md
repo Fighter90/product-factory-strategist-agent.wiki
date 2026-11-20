@@ -6,13 +6,11 @@
 
 Сквозной путь: **запрос → работа агента (12 шагов) → варианты + red team (20 ударов) → стратегии → продолжение после перерыва → финишный пакет (11 артефактов)**.
 
-Файл: `video/svyaz-overview-RU.mp4` (репозиторий) · хостинг-ссылка — добавляется перед подачей (PRO-113).
 
 ## EN-обзор (4:16)
 
 Same walkthrough in English: request → agent work → options → strategy → resume after a break → final package.
 
-Файл: `video/svyaz-overview-EN.mp4`.
 
 ## Скриншоты
 

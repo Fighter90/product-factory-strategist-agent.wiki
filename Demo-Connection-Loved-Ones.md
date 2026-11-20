@@ -46,7 +46,7 @@
 
 | RU (4:22) | EN (4:16) |
 |---|---|
-| [![RU](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/assets/video-ru-poster.png)](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/video/svyaz-overview-RU.mp4) | [![EN](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/assets/video-en-poster.png)](https://github.com/Fighter90/product-factory-strategist-agent/raw/main/video/svyaz-overview-EN.mp4) |
+|  |  |
 
 Разбор роликов и скриншоты (`pfs status` 12/12, `pfs check --strict`, схема архитектуры) — [[Demo-Videos]].
 
