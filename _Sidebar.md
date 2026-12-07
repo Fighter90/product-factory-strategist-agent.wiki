@@ -23,6 +23,8 @@
 **Процесс**
 - [[Validation-Plans]]
 - [[Decisions-and-Monitoring]]
+- [[Demo-Runs]]
+- [[Demo-Runs-EN]]
 - [[Demo-Connection-Loved-Ones]]
 - [[Demo-CVStart]]
 - [[Demos]]

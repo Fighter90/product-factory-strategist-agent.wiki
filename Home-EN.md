@@ -52,20 +52,10 @@ A full walkthrough with commands — [[Workflow-Walkthrough-EN]].
 
 ## Demo project: a snapshot
 
-| Parameter | Value |
-|---|---|
-| Task | a customer brief: a fictional mobile operator — who to help first (families vs. multi-SIM owners), what to change, where the money is |
-| Sources | 4 (S001–S004): the brief, 2 AI respondents (marked `origin=synthetic` — hypotheses only), a mockup |
-| Claims | 26 active (C001–C027): 10 facts, 8 assumptions, 4 hypotheses, 4 inferences; history preserved |
-| Options | 5 (A–E), including “leave as is” and “shut down the service” |
-| Red team | 20 hits: 15 objections + 5 hidden assumptions, built into thresholds |
-| Choice | B — “Warning before the balance runs out”: organizer alerts, granular consents |
-| Validation plan | A/B pilot on 600 family groups, ITT; expansion only at effect ≥−3 p.p. |
-| Decision | D001 accepted: pilot by end of Q1, review 2027-04-30, 4 commitments on tracking |
-| Artifacts | BRIEF_RESPONSE (a 5-part memo, as the brief requires), REPORT (MD/DOCX/PDF), six-pager RU+EN, 4 Excel workbooks, deck, `check --strict` 0 errors |
-
-Full walkthrough — [[Demo-Connection-Loved-Ones]]; the previous demo (archive) — [[Demo-CVStart-EN]];
-replay the scenario — [[Workflow-Walkthrough-EN]].
+The current demo is a real run of version 1.5.1 — **Trial-to-paid decline in invoicing SaaS** (16 sources, 54 claims,
+6 options, 10 red-team objections, decision D001, review 70/100, 0 errors) — full walkthrough: [[Demo-Runs-EN]];
+the Russian run: [[Demo-Runs]]. Six-pager: [PDF](https://strategyproduct.ru/assets/docs/invoicing/SIX_PAGER.pdf).
+Earlier demos (archive): [[Demo-Connection-Loved-Ones]], [[Demo-CVStart-EN]]; replay the scenario — [[Workflow-Walkthrough-EN]].
 
 ## Quick start
 
@@ -116,7 +106,8 @@ approval** (step 10). After a break, open a new chat — the SessionStart hook f
 - [[Decisions-and-Monitoring-EN]] — D###, commitments, `pfs decision due`, revision
 
 ### Demo & transparency
-- [[Demo-CVStart-EN]] — full walkthrough of the CVStart demo project (six-pager RU/EN, 100/100)
+- [[Demo-Runs-EN]] — the current demo run (v1.5.1)
+- [[Demo-CVStart-EN]] — archive: the CVStart demo project
 - [[Verification]] — how the build was verified (969 tests)
 - [[Changelog]] — version history
 - [[Submission]] — v1.0.0 release materials
@@ -156,5 +147,5 @@ approval** (step 10). After a break, open a new chat — the SessionStart hook f
 | “Explain the terminology” | [[Glossary-EN]] |
 | “Something broke” | [[Troubleshooting-EN]] · [[FAQ-EN]] |
 | “How is this better than chat?” | [[Comparison-with-chat-EN]] |
-| “I want to replay the demo” | [[Demo-CVStart-EN]] · [[Workflow-Walkthrough-EN]] |
+| “I want to replay the demo” | [[Demo-Runs-EN]] · [[Workflow-Walkthrough-EN]] |
 | “Show me every `pfs` command” | [[CLI-Reference-EN]] |
